@@ -779,37 +779,23 @@ const RULES_DB = {
   }
 };
 
-// Map plural/variant forms to canonical rule keys
+// Map canonical D&D condition & combat rule forms (excluding noisy plain-English verbs/adjectives like "blind", "blinding", "charm", "stunning", "poisons")
 const RULE_ALIASES = {
   "grappled": "grappled",
-  "grapple": "grappled",
   "prone": "prone",
   "dazed": "dazed",
   "blinded": "blinded",
-  "blind": "blinded",
-  "blinding": "blinded",
   "charmed": "charmed",
-  "charm": "charmed",
   "deafened": "deafened",
-  "deafens": "deafened",
   "frightened": "frightened",
-  "frightens": "frightened",
-  "frighten": "frightened",
   "incapacitated": "incapacitated",
-  "incapacitating": "incapacitated",
   "invisible": "invisible",
   "invisibility": "invisible",
   "paralyzed": "paralyzed",
-  "paralyzes": "paralyzed",
   "petrified": "petrified",
-  "petrifies": "petrified",
   "poisoned": "poisoned",
-  "poisons": "poisoned",
   "restrained": "restrained",
-  "restrains": "restrained",
-  "restraining": "restrained",
   "stunned": "stunned",
-  "stunning": "stunned",
   "unconscious": "unconscious",
   "exhaustion": "exhaustion",
   "opportunity attacks": "opportunity attack",
@@ -831,6 +817,82 @@ const RULE_ALIASES = {
   "truesight": "truesight"
 };
 
+// Multi-word or unmistakable D&D mechanical terms that rarely collide with normal narrative prose
+const ALWAYS_MECHANICAL_RULES = new Set([
+  "opportunity attack",
+  "opportunity attacks",
+  "temporary hit points",
+  "temp hp",
+  "difficult terrain",
+  "subtle spell",
+  "recharge 5–6",
+  "darkvision",
+  "truesight"
+]);
+
+// Single-word spell names that are also common English words/names — only link in spellcasting or stat-block context
+const AMBIGUOUS_SINGLE_WORD_SPELLS = new Set([
+  "aid", "alarm", "antagonize", "augury", "awaken", "bane", "barkskin", "befuddlement",
+  "bless", "blight", "blink", "blur", "catapult", "catnap", "ceremony", "clone", "command",
+  "commune", "compulsion", "confusion", "contagion", "contingency", "creation", "darkness",
+  "darkvision", "daylight", "disintegrate", "divination", "dream", "earthquake", "entangle",
+  "enthrall", "eyebite", "fear", "fly", "forbiddance", "foresight", "friends", "gate",
+  "geas", "grease", "guidance", "hallow", "harm", "haste", "heal", "heroism", "hex",
+  "identify", "imprisonment", "invisibility", "jump", "knock", "levitate", "light", "maze",
+  "mending", "message", "mirage", "mislead", "nondetection", "polymorph", "reincarnate",
+  "resurrection", "sanctuary", "scatter", "scrying", "seeming", "sending", "shatter",
+  "shield", "silence", "sleep", "slow", "snare", "suggestion", "sunbeam", "telekinesis",
+  "teleport", "tongues", "web", "weird", "wish"
+]);
+
+const SPELL_CONTEXT_RE = /\b(cast|casts|casting|spell|spells|cantrip|scroll|ritual|magical|magic|blessing|lethargy|recipe|ring of|wand|staff|charges?|concentration|counterspell|upcast|dropped|dropping|buff|buffing|omen|stored|bracers|seed|grimoire|book|save|dc\s*\d+|silt|orb|ray|smite|fireball|aura|ward|at will|long rest|short rest|action|bonus action|reaction|level|slot|using|with|under|via|from|tome|scrolls?)\b/i;
+const MECHANICS_CONTEXT_RE = /\b(dc\s*\d+|saving throw|saves?|attack rolls?|hit points?|\bhp\b|\bac\b|\d+d\d+|condition|bonus action|reaction|concentration|cantrip|spell\s*slot|charges?|long rest|short rest|proficiency|resistance|immunity|properties|mastery|automatically fail|disadvantage|advantage on|until the end of|start of (?:its|your|their) turn|0 hp|zero hit points|spellcasting|melee attack|weapon attack|ranged attack|unarmed strike|action economy|combat)\b/i;
+const MECHANICAL_SECTION_RE = /(magic items|character sheet|stats|combat|house rules|stat block|abilities|actions|mechanics|traits|spells|equipment)/i;
+
+function getEnclosingSectionTitle(el) {
+  let cur = el;
+  while (cur && cur !== document.body) {
+    if (cur.classList && (cur.classList.contains("wiki-section-panel") || cur.classList.contains("stat-block") || cur.classList.contains("item-card"))) {
+      const h = cur.querySelector("h2, h3");
+      if (h) return h.textContent || "";
+    }
+    let prev = cur.previousElementSibling;
+    while (prev) {
+      if (/^H[12]$/.test(prev.tagName)) return prev.textContent || "";
+      prev = prev.previousElementSibling;
+    }
+    cur = cur.parentElement;
+  }
+  return "";
+}
+
+function isInMechanicalArea(el, rootEl) {
+  if (!el) return false;
+  if (el.closest(".stat-block, .item-card, .combat-rule-card, .spell-list, .mechanics-block")) return true;
+  const h1 = rootEl ? rootEl.querySelector("h1") : null;
+  if (h1 && /combat action economy|house rules|stat block|spellbook/i.test(h1.textContent || "")) return true;
+  const sec = getEnclosingSectionTitle(el);
+  return MECHANICAL_SECTION_RE.test(sec);
+}
+
+function getLocalContextAroundEl(el, radius = 90) {
+  const block = el.closest("p, li, td, th, dd, blockquote, div") || el.parentElement;
+  if (!block) return "";
+  const full = block.textContent || "";
+  const target = el.textContent || "";
+  const idx = full.indexOf(target);
+  if (idx === -1) return full.slice(0, radius * 2);
+  return full.slice(Math.max(0, idx - radius), Math.min(full.length, idx + target.length + radius));
+}
+
+function getSentenceAtOffset(text, idx, len) {
+  let start = idx;
+  while (start > 0 && !/[.!?\n]/.test(text[start - 1])) start--;
+  let end = idx + len;
+  while (end < text.length && !/[.!?\n]/.test(text[end])) end++;
+  return text.slice(start, end);
+}
+
 function getRuleByName(name) {
   if (!name) return null;
   const key = name.trim().toLowerCase();
@@ -838,21 +900,42 @@ function getRuleByName(name) {
   return RULES_DB[canonical] || null;
 }
 
-// Automatically wraps conditions and rule keywords in hoverable spans inside target elements
+// Automatically wraps conditions, spells, and rule keywords in hoverable spans — strictly context-aware!
 function autoLinkRulesInElement(rootEl) {
   if (!rootEl) return;
 
-  // Also auto-link any spell names inside <em> or <i> tags (such as spell lists in Wiki or Enemy Sheets)
+  // 1. Auto-link spell names inside <em> or <i> tags (only when genuinely used as a spell!)
   rootEl.querySelectorAll("em, i").forEach(emEl => {
     if (emEl.closest("[data-spell], button, a, h1, h2")) return;
-    const raw = emEl.textContent || "";
-    const parts = raw.split(/(\s*,\s*|\s+or\s+|\s*\/\s*)/i);
+    const raw = (emEl.textContent || "").trim();
+    if (!raw) return;
+    // Skip quoted dialogue / prose emphasis sentences (not spell names or spell lists)
+    if (/[“”"!?]/.test(raw) || raw.endsWith(".")) return;
+    const wordCount = raw.split(/\s+/).length;
+    if (wordCount > 6 && !/[,\/]/.test(raw)) return;
+
+    const mechArea = isInMechanicalArea(emEl, rootEl);
+    const localCtx = getLocalContextAroundEl(emEl, 95);
+    const hasSpellCtx = mechArea || SPELL_CONTEXT_RE.test(localCtx);
+
+    const parts = (emEl.textContent || "").split(/(\s*,\s*|\s+or\s+|\s*\/\s*)/i);
     let matchedAny = false;
     const frag = document.createDocumentFragment();
     parts.forEach(part => {
       const cleaned = part.replace(/\s*\([^)]*\)\s*/g, "").trim();
       const sp = getSpellByName(cleaned);
       if (sp) {
+        const lower = sp.name.toLowerCase();
+        // Never match "Hex" when referring to Malcolm Hex / Bartholomew Muselhex
+        if (lower === "hex" && /\b(malcolm|bartholomew|muselhex)\s+hex\b/i.test(localCtx)) {
+          frag.appendChild(document.createTextNode(part));
+          return;
+        }
+        // Ambiguous single-word spells require spellcasting or mechanical context
+        if (AMBIGUOUS_SINGLE_WORD_SPELLS.has(lower) && !hasSpellCtx) {
+          frag.appendChild(document.createTextNode(part));
+          return;
+        }
         matchedAny = true;
         const span = document.createElement("span");
         span.className = "spell-hover";
@@ -869,6 +952,7 @@ function autoLinkRulesInElement(rootEl) {
     }
   });
 
+  // 2. Context-aware D&D condition & combat rule hover linking
   const terms = Object.keys(RULE_ALIASES).sort((a, b) => b.length - a.length);
   const escaped = terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const regex = new RegExp(`\\b(${escaped.join("|")})\\b`, "gi");
@@ -879,10 +963,11 @@ function autoLinkRulesInElement(rootEl) {
       const parent = node.parentElement;
       if (!parent) return NodeFilter.FILTER_REJECT;
       if (
-        parent.closest("[data-spell], [data-rule], script, style, button, select, option, h1, h2, .char-name")
+        parent.closest("[data-spell], [data-rule], .lore-term-hover, a, script, style, button, select, option, h1, h2, h3, .char-name, blockquote")
       ) {
         return NodeFilter.FILTER_REJECT;
       }
+      regex.lastIndex = 0;
       return regex.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
     }
   });
@@ -894,30 +979,55 @@ function autoLinkRulesInElement(rootEl) {
 
   textNodes.forEach(textNode => {
     const text = textNode.nodeValue;
+    const parent = textNode.parentElement;
+    if (!parent) return;
+    const mechArea = isInMechanicalArea(parent, rootEl);
+    const blockText = (parent.closest("p, li, td, th, dd") || parent).textContent || text;
+
     regex.lastIndex = 0;
     const frag = document.createDocumentFragment();
     let lastIdx = 0;
     let match;
+    let changed = false;
 
     while ((match = regex.exec(text)) !== null) {
+      const matchedText = match[0];
+      const lower = matchedText.toLowerCase();
+      const beforeChar = match.index > 0 ? text[match.index - 1] : "";
+      const afterChar = (match.index + matchedText.length < text.length) ? text[match.index + matchedText.length] : "";
+
+      // Never match inside hyphenated compounds (e.g., "sun-blinded", "accident-prone")
+      if (beforeChar === "-" || beforeChar === "–" || afterChar === "-" || afterChar === "–") {
+        continue;
+      }
+
+      // Require mechanical section OR D&D mechanics cue in the same sentence for ambiguous single-word conditions/rules
+      if (!mechArea && !ALWAYS_MECHANICAL_RULES.has(lower)) {
+        const sentence = getSentenceAtOffset(blockText, Math.max(0, blockText.indexOf(matchedText)), matchedText.length);
+        if (!MECHANICS_CONTEXT_RE.test(sentence)) {
+          continue;
+        }
+      }
+
       if (match.index > lastIdx) {
         frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
       }
-      const matchedText = match[0];
-      const canonical = RULE_ALIASES[matchedText.toLowerCase()];
+      const canonical = RULE_ALIASES[lower];
       const span = document.createElement("span");
       span.className = "rule-hover";
       span.setAttribute("data-rule", canonical);
       span.textContent = matchedText;
       frag.appendChild(span);
       lastIdx = regex.lastIndex;
+      changed = true;
     }
 
-    if (lastIdx < text.length) {
-      frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+    if (changed) {
+      if (lastIdx < text.length) {
+        frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+      }
+      textNode.parentNode.replaceChild(frag, textNode);
     }
-
-    textNode.parentNode.replaceChild(frag, textNode);
   });
 }
 

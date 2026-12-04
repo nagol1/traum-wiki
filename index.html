@@ -5648,7 +5648,7 @@
   <script src="spells.js"></script>
   <script src="wiki-data.js"></script>
   <script>
-    const STORAGE_KEY = "traum_player_wiki_v22";
+    const STORAGE_KEY = "traum_player_wiki_v23";
     const PREV_STORAGE_KEY = "traum_player_wiki_v1";
     const CUSTOM_IMAGES_KEY = "traum_custom_images_v1";
     const CUSTOM_MAP_PINS_KEY = "traum_custom_map_pins_v2";
@@ -10228,6 +10228,12 @@
       return s;
     }
 
+    // Common English words that are also Traum proper nouns — only auto-link when capitalized!
+    const CASE_SENSITIVE_LORE_TERMS = new Set([
+      "dirt", "pride", "wrath", "dominion", "saffron", "shrike", "the pit",
+      "cloudburst", "tidewake", "skyshock", "mistspark"
+    ]);
+
     // Automatically wrap key lore terms in .lore-term-hover spans inside the rendered preview!
     function autoLinkLoreTermsInDOM(rootEl) {
       if (!GLOSSARY_TERMS_SORTED.length) return;
@@ -10242,6 +10248,7 @@
           if (p.closest("a, button, textarea, code, h1, h2, .spell-hover, .rule-hover, .lore-term-hover, .callout-title")) {
             return NodeFilter.FILTER_REJECT;
           }
+          regex.lastIndex = 0;
           return regex.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
         }
       });
@@ -10260,15 +10267,24 @@
 
         while ((match = regex.exec(text)) !== null) {
           const matchedText = match[0];
-          const entry = GLOSSARY_MAP[matchedText.toLowerCase()];
+          const lower = matchedText.toLowerCase();
+          const entry = GLOSSARY_MAP[lower];
           if (!entry) continue;
+          // Require capitalization for common English words (e.g., "Dirt" the God-Cat, not "dirt" on the ground)
+          if (CASE_SENSITIVE_LORE_TERMS.has(lower) && matchedText[0] === matchedText[0].toLowerCase()) {
+            continue;
+          }
+          // Skip hyphenated compounds
+          const bCh = match.index > 0 ? text[match.index - 1] : "";
+          const aCh = (match.index + matchedText.length < text.length) ? text[match.index + matchedText.length] : "";
+          if (bCh === "-" || bCh === "–" || aCh === "-" || aCh === "–") continue;
 
           if (match.index > lastIdx) {
             frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
           }
           const span = document.createElement("span");
           span.className = "lore-term-hover";
-          span.setAttribute("data-lore-term", matchedText.toLowerCase());
+          span.setAttribute("data-lore-term", lower);
           span.textContent = matchedText;
           span.onclick = () => {
             if (entry.noteId) selectNote(entry.noteId);
