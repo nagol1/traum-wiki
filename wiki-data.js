@@ -11437,3 +11437,1983 @@ const TRAUM_ROLL_COUNTS = {
     }
   }
 };
+
+const TRAUM_DAMAGE_TAKEN_DATA = {
+  "coverage": "Recorded Transcripts: Sessions 5.5 – 22 (18 Sessions)",
+  "characters": {
+    "Aukan Skybreaker": {
+      "noteId": "aukan-skybreaker",
+      "img": "Assets/avatar_164291000.jpg",
+      "color": "#F59E0B",
+      "role": "Goliath Pugilist"
+    },
+    "Enloe Gurt": {
+      "noteId": "enloe-gurt",
+      "img": "Assets/avatar_167710684.jpg",
+      "color": "#22C55E",
+      "role": "Half-Orc Barbarian"
+    },
+    "Joe Man Guy": {
+      "noteId": "joe-man-guy",
+      "img": "Assets/avatar_164338586.jpg",
+      "color": "#38BDF8",
+      "role": "Human Fighter"
+    },
+    "Kainis Starling": {
+      "noteId": "kainis-starling",
+      "img": "Assets/avatar_166472222.jpg",
+      "color": "#EC4899",
+      "role": "Tiefling Paladin"
+    },
+    "Malcolm Hex": {
+      "noteId": "malcolm-hex",
+      "img": "Assets/avatar_164290381.jpg",
+      "color": "#EF4444",
+      "role": "Desert Soul Sorcerer"
+    },
+    "Solon Belliol": {
+      "noteId": "solon-belliol-the-chained-one",
+      "img": "Assets/avatar_166479665.jpg",
+      "color": "#A855F7",
+      "role": "Astral Self Monk"
+    },
+    "The Caramelized One": {
+      "noteId": "the-caramelized-one",
+      "img": "Assets/avatar_166426246.jpg",
+      "color": "#EAB308",
+      "role": "Unbroken Circle Druid"
+    },
+    "Tiberius Netanyahu": {
+      "noteId": "tiberius-netanyahu",
+      "img": "Assets/avatar_166472187.jpg",
+      "color": "#E5C57B",
+      "role": "Goliath Paladin"
+    },
+    "Yan Shi": {
+      "noteId": "yan-shi",
+      "img": "Assets/avatar_166478124.jpg",
+      "color": "#14B8A6",
+      "role": "Mystic Arts Monk"
+    },
+    "Dirt (The God-Cat)": {
+      "noteId": "dirt-the-god-cat",
+      "img": "Assets/avatar_167710684.jpg",
+      "color": "#94A3B8",
+      "role": "Void Cat Companion"
+    }
+  },
+  "sessions": [
+    {
+      "session_id": "s05x",
+      "session_label": "Session 5.5",
+      "had_damage_taken": true,
+      "events": [
+        {
+          "id": "dtk-s05x-1",
+          "character": "Malcolm Hex",
+          "damage": 2,
+          "source": "Enloe Gurt (Friendly Fire)",
+          "method": "Forceful Vomiting from Spinning",
+          "is_downed": false,
+          "is_self_or_friendly": true,
+          "timestamp": "0:43:27",
+          "yt_url": "https://www.youtube.com/watch?v=8M9s1ORykq0&t=2607s",
+          "quote": "And you take 2 points of damage"
+        },
+        {
+          "id": "dtk-s05x-2",
+          "character": "Malcolm Hex",
+          "damage": 3,
+          "source": "Enloe Gurt (Friendly Fire)",
+          "method": "Landed On After Sandworm Reversion",
+          "is_downed": false,
+          "is_self_or_friendly": true,
+          "timestamp": "1:46:46",
+          "yt_url": "https://www.youtube.com/watch?v=8M9s1ORykq0&t=6406s",
+          "quote": "Hex, you take three points of bludgeoning as Enlon Gert lands on top of you."
+        },
+        {
+          "id": "dtk-s05x-3",
+          "character": "Malcolm Hex",
+          "damage": 15,
+          "source": "The Flaming Eye (Ruby Crown Mindscape)",
+          "method": "Mindscape Rebuke",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:51:53",
+          "yt_url": "https://www.youtube.com/watch?v=8M9s1ORykq0&t=6713s",
+          "quote": "as you take uh 15 points of damage"
+        },
+        {
+          "id": "dtk-s05x-4",
+          "character": "Malcolm Hex",
+          "damage": 6,
+          "source": "Cracked Sun-and-Dragon Amulet",
+          "method": "Energy Absorption Burn",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:13:41",
+          "yt_url": "https://www.youtube.com/watch?v=8M9s1ORykq0&t=8021s",
+          "quote": "It's going to do six points of damage."
+        },
+        {
+          "id": "dtk-s05x-5",
+          "character": "Malcolm Hex",
+          "damage": 3,
+          "source": "Cracked Sun-and-Dragon Amulet",
+          "method": "Energy Absorption Radiant Burn",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:14:28",
+          "yt_url": "https://www.youtube.com/watch?v=8M9s1ORykq0&t=8068s",
+          "quote": "As you take three points of radiant damage."
+        },
+        {
+          "id": "dtk-s05x-6",
+          "character": "Malcolm Hex",
+          "damage": 90,
+          "source": "Finger-Length Chest Bone",
+          "method": "Skeletal Disintegration & Gravity Crush",
+          "is_downed": true,
+          "is_self_or_friendly": false,
+          "timestamp": "2:20:10",
+          "yt_url": "https://www.youtube.com/watch?v=8M9s1ORykq0&t=8410s",
+          "quote": "you take 90 points of damage."
+        },
+        {
+          "id": "dtk-s05x-7",
+          "character": "Enloe Gurt",
+          "damage": 1,
+          "source": "150-Degree Treasure Room",
+          "method": "Superheated Room Heat",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:24:51",
+          "yt_url": "https://www.youtube.com/watch?v=8M9s1ORykq0&t=8691s",
+          "quote": "You only take one point of damage."
+        },
+        {
+          "id": "dtk-s05x-8",
+          "character": "Enloe Gurt",
+          "damage": 1,
+          "source": "Collapsing Lava Cavern",
+          "method": "Falling Rock",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:45:57",
+          "yt_url": "https://www.youtube.com/watch?v=8M9s1ORykq0&t=9957s",
+          "quote": "Gert. You only take one point of damage."
+        }
+      ]
+    },
+    {
+      "session_id": "s06",
+      "session_label": "Session 6",
+      "had_damage_taken": true,
+      "events": [
+        {
+          "id": "dtk-s06-1",
+          "character": "Enloe Gurt",
+          "damage": 10,
+          "source": "Bronze-Skinned Cloaked Man",
+          "method": "Deflected Scorching Ray",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:41:20",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=2480s",
+          "quote": "take 10 points of damage."
+        },
+        {
+          "id": "dtk-s06-2",
+          "character": "The Caramelized One",
+          "damage": 3,
+          "source": "Undead Flame Hydra",
+          "method": "Fireball Breath",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:27:39",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=5259s",
+          "quote": "Unfortunately, the karma's one in Alcon, you guys will be hit by this. ... And this is very lucky for you guys as I do three points of fire damage."
+        },
+        {
+          "id": "dtk-s06-3",
+          "character": "Aukan Skybreaker",
+          "damage": 3,
+          "source": "Undead Flame Hydra",
+          "method": "Fireball Breath",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:27:39",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=5259s",
+          "quote": "Unfortunately, the karma's one in Alcon, you guys will be hit by this. ... And this is very lucky for you guys as I do three points of fire damage."
+        },
+        {
+          "id": "dtk-s06-4",
+          "character": "Enloe Gurt",
+          "damage": 2,
+          "source": "Undead Flame Hydra",
+          "method": "Speak with Animals Psychic Feedback",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:41:57",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=6117s",
+          "quote": "Um, you take two points of damage."
+        },
+        {
+          "id": "dtk-s06-5",
+          "character": "Enloe Gurt",
+          "damage": 6,
+          "source": "Undead Flame Hydra",
+          "method": "Fireball",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:51:55",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=6715s",
+          "quote": "lucky for you is very low as uh he does six points of fire damage to you"
+        },
+        {
+          "id": "dtk-s06-6",
+          "character": "Aukan Skybreaker",
+          "damage": 24,
+          "source": "Undead Flame Hydra",
+          "method": "Lava & Poison Eruption (9 Fire + 15 Poison)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:08:39",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=7719s",
+          "quote": "as Alcon and Malcolm Hex fail the DC for this. ... You will take 9 points of fire damage. ... And you will take 15 points of poison damage."
+        },
+        {
+          "id": "dtk-s06-7",
+          "character": "Malcolm Hex",
+          "damage": 24,
+          "source": "Undead Flame Hydra",
+          "method": "Lava & Poison Eruption (9 Fire + 15 Poison)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:08:39",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=7719s",
+          "quote": "as Alcon and Malcolm Hex fail the DC for this. ... You will take 9 points of fire damage. ... And you will take 15 points of poison damage."
+        },
+        {
+          "id": "dtk-s06-8",
+          "character": "Kainis Starling",
+          "damage": 15,
+          "source": "Undead Flame Hydra",
+          "method": "Hydra Strike (10 Bludgeoning + 5 Fire)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:16:43",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=8203s",
+          "quote": "I'm gonna do damage for Canis first. ... Okay, so you're gonna get hit for 10 points of bludgeoning and 5 points of fire."
+        },
+        {
+          "id": "dtk-s06-9",
+          "character": "Tiberius Netanyahu",
+          "damage": 20,
+          "source": "Undead Flame Hydra",
+          "method": "Body Slam (12 Bludgeoning + 8 Fire)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:17:21",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=8241s",
+          "quote": "This one also hits Tiberius. ... He's gonna take 12 points of bludgeoning and 8 points of fire."
+        },
+        {
+          "id": "dtk-s06-10",
+          "character": "The Caramelized One",
+          "damage": 8,
+          "source": "Undead Flame Hydra",
+          "method": "Lava Ambush Slam (2 Bludgeoning + 6 Fire)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:35:34",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=9334s",
+          "quote": "well you were the most luckiest onion in the world as he does two points of bludgeoning damage and six points of fire damage. ... Eight? Eight total"
+        },
+        {
+          "id": "dtk-s06-11",
+          "character": "Aukan Skybreaker",
+          "damage": 6,
+          "source": "Undead Flame Hydra (Obsidian Encasement)",
+          "method": "Obsidian Lava Heat",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:36:05",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=9365s",
+          "quote": "Alcon, you are currently stuck in Obsidian on the ground. At the start of your turn, this turn, you will take six points of fire damage"
+        },
+        {
+          "id": "dtk-s06-12",
+          "character": "Malcolm Hex",
+          "damage": 3,
+          "source": "Undead Flame Hydra (Obsidian Encasement)",
+          "method": "Obsidian Lava Heat",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:48:15",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=10095s",
+          "quote": "since you're locked in... You will take three points of fire damage."
+        },
+        {
+          "id": "dtk-s06-13",
+          "character": "The Caramelized One",
+          "damage": 12,
+          "source": "Undead Flame Hydra",
+          "method": "Desperation Fireball",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:59:17",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=10757s",
+          "quote": "12 points of fire damage come to you and 12 points of fire damage also goes to malcolm hax"
+        },
+        {
+          "id": "dtk-s06-14",
+          "character": "Malcolm Hex",
+          "damage": 12,
+          "source": "Undead Flame Hydra",
+          "method": "Desperation Fireball",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:59:17",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=10757s",
+          "quote": "12 points of fire damage come to you and 12 points of fire damage also goes to malcolm hax"
+        },
+        {
+          "id": "dtk-s06-15",
+          "character": "Kainis Starling",
+          "damage": 15,
+          "source": "Undead Flame Hydra",
+          "method": "Desperation Fireball Volley",
+          "is_downed": true,
+          "is_self_or_friendly": false,
+          "timestamp": "3:00:37",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=10837s",
+          "quote": "Guys, you all take 15 points of damage. ... unfortunately on that natural one it does almost it like directly impacts katis ... on your turn you will roll a death save"
+        },
+        {
+          "id": "dtk-s06-16",
+          "character": "Enloe Gurt",
+          "damage": 15,
+          "source": "Undead Flame Hydra",
+          "method": "Desperation Fireball Volley",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:00:37",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=10837s",
+          "quote": "Guys, you all take 15 points of damage. ... Gert hasn't registered that he's been hit"
+        },
+        {
+          "id": "dtk-s06-17",
+          "character": "Aukan Skybreaker",
+          "damage": 15,
+          "source": "Undead Flame Hydra",
+          "method": "Desperation Fireball Volley",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:00:37",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=10837s",
+          "quote": "And then everyone, except for Duel Man Guy, there's some damage coming your way. ... Guys, you all take 15 points of damage."
+        },
+        {
+          "id": "dtk-s06-18",
+          "character": "Tiberius Netanyahu",
+          "damage": 15,
+          "source": "Undead Flame Hydra",
+          "method": "Desperation Fireball Volley",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:00:37",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=10837s",
+          "quote": "And then everyone, except for Duel Man Guy, there's some damage coming your way. ... Guys, you all take 15 points of damage."
+        },
+        {
+          "id": "dtk-s06-19",
+          "character": "Enloe Gurt",
+          "damage": 2,
+          "source": "The Caramelized One (Friendly Fire)",
+          "method": "Dogpile Landing After Portal Escape",
+          "is_downed": false,
+          "is_self_or_friendly": true,
+          "timestamp": "3:43:51",
+          "yt_url": "https://www.youtube.com/watch?v=TYf6vTXsTUk&t=13431s",
+          "quote": "I land on top of Gert. ... You did two points of damage to Gert."
+        }
+      ]
+    },
+    {
+      "session_id": "s07",
+      "session_label": "Session 7",
+      "had_damage_taken": true,
+      "events": [
+        {
+          "id": "dtk-s07-1",
+          "character": "Enloe Gurt",
+          "damage": 4,
+          "source": "Hybrid Red-and-Gold Dragon Egg",
+          "method": "Dragon Egg Fire Burn",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:36:54",
+          "yt_url": "https://www.youtube.com/watch?v=l1qjHti4raw&t=2214s",
+          "quote": "You take four points of fire damage."
+        }
+      ]
+    },
+    {
+      "session_id": "s08",
+      "session_label": "Session 8",
+      "had_damage_taken": true,
+      "events": [
+        {
+          "id": "dtk-s08-1",
+          "character": "Kainis Starling",
+          "damage": 3,
+          "source": "Pitchfork-Branded Tabaxi",
+          "method": "Kick Through Door",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:22:14",
+          "yt_url": "https://www.youtube.com/watch?v=lWNT0IZidZk&t=12134s",
+          "quote": "Kanis, you are going to take three points of bludgeoning damage."
+        },
+        {
+          "id": "dtk-s08-2",
+          "character": "Malcolm Hex",
+          "damage": 24,
+          "source": "Floating Cloaked Intruder",
+          "method": "Spatial Slash",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:50:20",
+          "yt_url": "https://www.youtube.com/watch?v=lWNT0IZidZk&t=13820s",
+          "quote": "as you take uh 24 points of slashing damage"
+        },
+        {
+          "id": "dtk-s08-3",
+          "character": "Kainis Starling",
+          "damage": 8,
+          "source": "Pitchfork-Branded Tabaxi",
+          "method": "Claw Slash (6 Slashing + 2 Necrotic)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "4:06:26",
+          "yt_url": "https://www.youtube.com/watch?v=lWNT0IZidZk&t=14786s",
+          "quote": "6 points of slashing damage. And 2 points of necrotic damage. As she slashes across your chest."
+        },
+        {
+          "id": "dtk-s08-4",
+          "character": "Kainis Starling",
+          "damage": 20,
+          "source": "Pitchfork-Branded Tabaxi",
+          "method": "Infused Claw Slashes",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "4:22:24",
+          "yt_url": "https://www.youtube.com/watch?v=lWNT0IZidZk&t=15744s",
+          "quote": "As she does, uh, 20 points of damage."
+        }
+      ]
+    },
+    {
+      "session_id": "s09",
+      "session_label": "Session 9",
+      "had_damage_taken": true,
+      "events": [
+        {
+          "id": "dtk-s09-1",
+          "character": "Yan Shi",
+          "damage": 31,
+          "source": "Enloe Gurt (Friendly Fire)",
+          "method": "2nd-Floor Fall / Immovable Rod Crush",
+          "is_downed": true,
+          "is_self_or_friendly": true,
+          "timestamp": "0:21:43",
+          "yt_url": "https://www.youtube.com/watch?v=yuHXXaSb11U&t=1303s",
+          "quote": "31"
+        },
+        {
+          "id": "dtk-s09-2",
+          "character": "Malcolm Hex",
+          "damage": 8,
+          "source": "Bartholomew Muselhex",
+          "method": "Magical Wall Blast",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:48:12",
+          "yt_url": "https://www.youtube.com/watch?v=3nkkQRjv2Ac&t=6492s",
+          "quote": "As you take 16 points of budgeting, half because of your constitution, so you take eight points of damage"
+        }
+      ]
+    },
+    {
+      "session_id": "s10",
+      "session_label": "Session 10",
+      "had_damage_taken": true,
+      "events": [
+        {
+          "id": "dtk-s10-1",
+          "character": "Solon Belliol",
+          "damage": 9,
+          "source": "Ring of Mind Shielding (Fortress Trial)",
+          "method": "Psionic Assault",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:53:13",
+          "yt_url": "https://www.youtube.com/watch?v=A5QI8KSbLbI&t=3193s",
+          "quote": "take uh nine points of psychic damage"
+        },
+        {
+          "id": "dtk-s10-2",
+          "character": "Malcolm Hex",
+          "damage": 8,
+          "source": "Bartholomew Muselhex",
+          "method": "Blown-Off Workshop Door",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:19:31",
+          "yt_url": "https://www.youtube.com/watch?v=A5QI8KSbLbI&t=4771s",
+          "quote": "and you take uh eight points of bludgeoning which is unhapped"
+        }
+      ]
+    },
+    {
+      "session_id": "s11",
+      "session_label": "Session 11",
+      "had_damage_taken": true,
+      "events": [
+        {
+          "id": "dtk-s11-1",
+          "character": "Aukan Skybreaker",
+          "damage": 2,
+          "source": "Temple of Blood Bell / Fall",
+          "method": "Bell Tower Fall (Bludgeoning)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:16:32",
+          "yt_url": "https://www.youtube.com/watch?v=8rf-Qnq7LnE&t=4592s",
+          "quote": "However, the good thing is that you guys only take two points of bludgeoning damage as I rolled very low."
+        },
+        {
+          "id": "dtk-s11-2",
+          "character": "Joe Man Guy",
+          "damage": 2,
+          "source": "Temple of Blood Bell / Fall",
+          "method": "Bell Tower Fall (Bludgeoning)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:16:32",
+          "yt_url": "https://www.youtube.com/watch?v=8rf-Qnq7LnE&t=4592s",
+          "quote": "However, the good thing is that you guys only take two points of bludgeoning damage as I rolled very low."
+        },
+        {
+          "id": "dtk-s11-3",
+          "character": "Malcolm Hex",
+          "damage": 18,
+          "source": "Blood Acolytes",
+          "method": "Red Liquid Laser Beams (Worm Form)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:21:08",
+          "yt_url": "https://www.youtube.com/watch?v=8rf-Qnq7LnE&t=4868s",
+          "quote": "you're going to take uh 18 points"
+        },
+        {
+          "id": "dtk-s11-4",
+          "character": "Malcolm Hex",
+          "damage": 20,
+          "source": "Blood Acolytes",
+          "method": "Red Liquid Blasts (Breaks Worm Form)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:28:50",
+          "yt_url": "https://www.youtube.com/watch?v=8rf-Qnq7LnE&t=5330s",
+          "quote": "out through the other side doing 20 points of damage."
+        },
+        {
+          "id": "dtk-s11-5",
+          "character": "Malcolm Hex",
+          "damage": 12,
+          "source": "Vampire Butler (Blood Acolyte Leader)",
+          "method": "Wrist Dagger Attack 1 (4 Piercing + 8 Necrotic)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:30:04",
+          "yt_url": "https://www.youtube.com/watch?v=8rf-Qnq7LnE&t=5404s",
+          "quote": "Four points of piercing damage from the first swing and eight points of necrotic damage."
+        },
+        {
+          "id": "dtk-s11-6",
+          "character": "Malcolm Hex",
+          "damage": 5,
+          "source": "Vampire Butler (Blood Acolyte Leader)",
+          "method": "Wrist Dagger Attack 2 (2 Piercing + 3 Necrotic)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:30:10",
+          "yt_url": "https://www.youtube.com/watch?v=8rf-Qnq7LnE&t=5410s",
+          "quote": "Now for his second knife attack. Two points of piercing damage and three points of necrotic."
+        },
+        {
+          "id": "dtk-s11-7",
+          "character": "Solon Belliol",
+          "damage": 17,
+          "source": "Wraith",
+          "method": "Life Drain / Necrotic Rush",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:11:25",
+          "yt_url": "https://www.youtube.com/watch?v=8rf-Qnq7LnE&t=7885s",
+          "quote": "You are going to take 17 points of necrotic damage."
+        },
+        {
+          "id": "dtk-s11-8",
+          "character": "Solon Belliol",
+          "damage": 2,
+          "source": "Demonic Red Bell Pepper",
+          "method": "Life Drain Bite (Necrotic)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:32:20",
+          "yt_url": "https://www.youtube.com/watch?v=8rf-Qnq7LnE&t=9140s",
+          "quote": "you take two points in the clock."
+        },
+        {
+          "id": "dtk-s11-9",
+          "character": "The Caramelized One",
+          "damage": 16,
+          "source": "Demonic Red Bell Pepper",
+          "method": "Arm Latch / Life Drain",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:36:58",
+          "yt_url": "https://www.youtube.com/watch?v=8rf-Qnq7LnE&t=9418s",
+          "quote": "It is eating away your arm as you take 16 points of damage."
+        },
+        {
+          "id": "dtk-s11-10",
+          "character": "The Caramelized One",
+          "damage": 6,
+          "source": "Blood Vampire (Chain Arena)",
+          "method": "Necrotic Blood Blast 1",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "4:51:00",
+          "yt_url": "https://www.youtube.com/watch?v=8rf-Qnq7LnE&t=17460s",
+          "quote": "take six points of necrotic damage"
+        },
+        {
+          "id": "dtk-s11-11",
+          "character": "The Caramelized One",
+          "damage": 6,
+          "source": "Blood Vampire (Chain Arena)",
+          "method": "Necrotic Blood Blast 2",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "4:51:18",
+          "yt_url": "https://www.youtube.com/watch?v=8rf-Qnq7LnE&t=17478s",
+          "quote": "another six points of necrotic damage."
+        },
+        {
+          "id": "dtk-s11-12",
+          "character": "The Caramelized One",
+          "damage": 15,
+          "source": "Blood Vampire (Chain Arena)",
+          "method": "Charged Necrotic Blood Blast 3",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "4:51:50",
+          "yt_url": "https://www.youtube.com/watch?v=8rf-Qnq7LnE&t=17510s",
+          "quote": "as you take uh uh 15 points"
+        }
+      ]
+    },
+    {
+      "session_id": "s12",
+      "session_label": "Session 12",
+      "had_damage_taken": true,
+      "events": [
+        {
+          "id": "dtk-s12-1",
+          "character": "Aukan Skybreaker",
+          "damage": 10,
+          "source": "Solomon Veshka",
+          "method": "Mirror Dragon Breath",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:09:46",
+          "yt_url": "https://www.youtube.com/watch?v=MgSA9mBA5cQ&t=586s",
+          "quote": "you are going to take uh 10 points of psychic damage as you lot everybody else sees this dragon shoot out this breath weapon"
+        },
+        {
+          "id": "dtk-s12-2",
+          "character": "Malcolm Hex",
+          "damage": 60,
+          "source": "Lightning Construct",
+          "method": "Lightning Spear Rush (Sandworm Form)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:20:32",
+          "yt_url": "https://www.youtube.com/watch?v=MgSA9mBA5cQ&t=1232s",
+          "quote": "you got 20 points of slashing plus 10 points of lightning damage We so 60 damage"
+        },
+        {
+          "id": "dtk-s12-3",
+          "character": "Aukan Skybreaker",
+          "damage": 5,
+          "source": "Solomon Veshka",
+          "method": "Mirror Swords",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:28:19",
+          "yt_url": "https://www.youtube.com/watch?v=MgSA9mBA5cQ&t=1699s",
+          "quote": "It is five damage. Five psychic damage as you, Alcon, and you, Malcolm Dex, you feel these swords pierce into your flesh"
+        },
+        {
+          "id": "dtk-s12-4",
+          "character": "Malcolm Hex",
+          "damage": 5,
+          "source": "Solomon Veshka",
+          "method": "Mirror Swords (Sandworm Form)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:28:19",
+          "yt_url": "https://www.youtube.com/watch?v=MgSA9mBA5cQ&t=1699s",
+          "quote": "It is five damage. Five psychic damage as you, Alcon, and you, Malcolm Dex, you feel these swords pierce into your flesh"
+        },
+        {
+          "id": "dtk-s12-5",
+          "character": "Tiberius Netanyahu",
+          "damage": 6,
+          "source": "Lightning Construct",
+          "method": "Kinetic Lightning Punch",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:37:42",
+          "yt_url": "https://www.youtube.com/watch?v=MgSA9mBA5cQ&t=2262s",
+          "quote": "You will take 20 points of bludgeoning damage... So you take 6 points of damage."
+        },
+        {
+          "id": "dtk-s12-6",
+          "character": "Malcolm Hex",
+          "damage": 55,
+          "source": "Solomon Veshka",
+          "method": "Thought Cannon (Sandworm Form)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:40:19",
+          "yt_url": "https://www.youtube.com/watch?v=MgSA9mBA5cQ&t=2419s",
+          "quote": "it's going to hit you for 55 points of damage"
+        },
+        {
+          "id": "dtk-s12-7",
+          "character": "Malcolm Hex",
+          "damage": 40,
+          "source": "Solomon Veshka",
+          "method": "Mirror Guillotine (Sandworm Form)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:45:39",
+          "yt_url": "https://www.youtube.com/watch?v=MgSA9mBA5cQ&t=2739s",
+          "quote": "as it does with 40 points of damage"
+        },
+        {
+          "id": "dtk-s12-8",
+          "character": "Aukan Skybreaker",
+          "damage": 3,
+          "source": "Solomon Veshka",
+          "method": "Energy Pulse",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:47:48",
+          "yt_url": "https://www.youtube.com/watch?v=MgSA9mBA5cQ&t=2868s",
+          "quote": "on a failed save from both of you guys... you only take three points of damage"
+        },
+        {
+          "id": "dtk-s12-9",
+          "character": "Malcolm Hex",
+          "damage": 3,
+          "source": "Solomon Veshka",
+          "method": "Energy Pulse",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:47:48",
+          "yt_url": "https://www.youtube.com/watch?v=MgSA9mBA5cQ&t=2868s",
+          "quote": "on a failed save from both of you guys... you only take three points of damage"
+        }
+      ]
+    },
+    {
+      "session_id": "s13",
+      "session_label": "Session 13",
+      "had_damage_taken": true,
+      "events": [
+        {
+          "id": "dtk-s13-1",
+          "character": "Solon Belliol",
+          "damage": 2,
+          "source": "Solomon's Undead Butler",
+          "method": "Fire Bolt",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:32:20",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=1940s",
+          "quote": "it does two points of fire damage as it hits you"
+        },
+        {
+          "id": "dtk-s13-2",
+          "character": "Solon Belliol",
+          "damage": 7,
+          "source": "Solomon's Undead Butler",
+          "method": "Fire Bolt (2nd-level)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:32:51",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=1971s",
+          "quote": "he's going to make it a second level firebolt which is going to hit okay and this will do uh seven points of fire damage"
+        },
+        {
+          "id": "dtk-s13-3",
+          "character": "Yan Shi",
+          "damage": 13,
+          "source": "Solomon's Undead Butler",
+          "method": "Lightning Bolt",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:32:44",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=5564s",
+          "quote": "But Yanshi you were hit directly in the chest By this lightning bolt... as you get hit uh with the 13 points of lightning"
+        },
+        {
+          "id": "dtk-s13-4",
+          "character": "Solon Belliol",
+          "damage": 8,
+          "source": "Graveyard Revenant",
+          "method": "Slam (Bludgeoning & Necrotic)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:35:22",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=5722s",
+          "quote": "You get hit for two points of bludgeoning damage and six points of narcotic damage."
+        },
+        {
+          "id": "dtk-s13-5",
+          "character": "The Caramelized One",
+          "damage": 9,
+          "source": "Goliath Revenant",
+          "method": "Slam",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:37:18",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=5838s",
+          "quote": "As it does 9 points of bludgeoning damage against you."
+        },
+        {
+          "id": "dtk-s13-6",
+          "character": "Yan Shi",
+          "damage": 10,
+          "source": "Goliath Revenant",
+          "method": "Punch",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:01:55",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=7315s",
+          "quote": "he punches you square in the face for 10 points of damage"
+        },
+        {
+          "id": "dtk-s13-7",
+          "character": "Aukan Skybreaker",
+          "damage": 4,
+          "source": "Solomon Veshka (Portal Engine)",
+          "method": "Thrown into Pillar",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:58:08",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=10688s",
+          "quote": "you take four points of bludgeon damage you're not on fire"
+        },
+        {
+          "id": "dtk-s13-8",
+          "character": "Malcolm Hex",
+          "damage": 9,
+          "source": "Solomon Veshka",
+          "method": "Imploded Chromatic Orb",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:01:20",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=10880s",
+          "quote": "You still get hit for nine points of damage as this command blows up in your face as you try to cast it."
+        },
+        {
+          "id": "dtk-s13-9",
+          "character": "Tiberius Netanyahu",
+          "damage": 7,
+          "source": "Solomon Veshka",
+          "method": "White Flame Blast",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:07:45",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=11265s",
+          "quote": "tiberius you are the only one that will take half damage... the full combined total is is 14 points of fire damage whatever you take half of that"
+        },
+        {
+          "id": "dtk-s13-10",
+          "character": "Aukan Skybreaker",
+          "damage": 14,
+          "source": "Solomon Veshka",
+          "method": "White Flame Blast",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:07:45",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=11265s",
+          "quote": "i need tiberius alcon and joe man guy throw me a dexterity saving throw... the full combined total is is 14 points of fire damage"
+        },
+        {
+          "id": "dtk-s13-11",
+          "character": "Joe Man Guy",
+          "damage": 14,
+          "source": "Solomon Veshka",
+          "method": "White Flame Blast",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:07:45",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=11265s",
+          "quote": "i need tiberius alcon and joe man guy throw me a dexterity saving throw... the full combined total is is 14 points of fire damage"
+        },
+        {
+          "id": "dtk-s13-12",
+          "character": "Aukan Skybreaker",
+          "damage": 14,
+          "source": "Solomon Veshka",
+          "method": "Glass-Coated Haymaker",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:08:55",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=11335s",
+          "quote": "Alcon, you get hit for another 14 points of bludgeoning damage"
+        },
+        {
+          "id": "dtk-s13-13",
+          "character": "Malcolm Hex",
+          "damage": 1,
+          "source": "Solomon Veshka",
+          "method": "Thrown Tiberius Netanyahu",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:20:38",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=12038s",
+          "quote": "It hurts, but it only hits you for one point of bludgeoning damage."
+        },
+        {
+          "id": "dtk-s13-14",
+          "character": "Joe Man Guy",
+          "damage": 8,
+          "source": "Solomon Veshka",
+          "method": "Psychic Shatter & Telekinetic Shove",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:21:34",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=12094s",
+          "quote": "you take 8 points of psychic damage"
+        },
+        {
+          "id": "dtk-s13-15",
+          "character": "Solon Belliol",
+          "damage": 3,
+          "source": "Giant Glass Solomon",
+          "method": "Swept Off Colossus Arm",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:22:56",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=12176s",
+          "quote": "one of you guys will take 3 points of damage As you guys hit the ground next to your teammates All of you guys"
+        },
+        {
+          "id": "dtk-s13-16",
+          "character": "The Caramelized One",
+          "damage": 3,
+          "source": "Giant Glass Solomon",
+          "method": "Swept Off Colossus Arm",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:22:56",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=12176s",
+          "quote": "one of you guys will take 3 points of damage As you guys hit the ground next to your teammates All of you guys"
+        },
+        {
+          "id": "dtk-s13-17",
+          "character": "Yan Shi",
+          "damage": 3,
+          "source": "Giant Glass Solomon",
+          "method": "Swept Off Colossus Arm",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:22:56",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=12176s",
+          "quote": "one of you guys will take 3 points of damage As you guys hit the ground next to your teammates All of you guys"
+        },
+        {
+          "id": "dtk-s13-18",
+          "character": "Kainis Starling",
+          "damage": 3,
+          "source": "Giant Glass Solomon",
+          "method": "Swept Off Colossus Arm",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:22:56",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=12176s",
+          "quote": "one of you guys will take 3 points of damage As you guys hit the ground next to your teammates All of you guys"
+        },
+        {
+          "id": "dtk-s13-19",
+          "character": "Tiberius Netanyahu",
+          "damage": 31,
+          "source": "Solomon Veshka",
+          "method": "Hurled Radiant Javelin (Intercepted)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:47:58",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=13678s",
+          "quote": "It's 31 actually sorry 31... Oh Difference Baker I'm on one health"
+        },
+        {
+          "id": "dtk-s13-20",
+          "character": "Malcolm Hex",
+          "damage": 10,
+          "source": "Solomon Veshka",
+          "method": "Sweeping Glass Sword",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "4:01:32",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=14492s",
+          "quote": "Oh that's ten Damn Yes Holy fuck I have four... You get hit for ten points of damage"
+        },
+        {
+          "id": "dtk-s13-21",
+          "character": "Yan Shi",
+          "damage": 10,
+          "source": "Solomon Veshka",
+          "method": "Sweeping Glass Sword",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "4:01:32",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=14492s",
+          "quote": "You get hit for ten points of damage... yanshi you don't it cuts into your belly right above where your belly button is"
+        },
+        {
+          "id": "dtk-s13-22",
+          "character": "Kainis Starling",
+          "damage": 10,
+          "source": "Solomon Veshka",
+          "method": "Sweeping Glass Sword",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "4:01:32",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=14492s",
+          "quote": "You get hit for ten points of damage... canis you go in front of the carmas when you tank the slice"
+        },
+        {
+          "id": "dtk-s13-23",
+          "character": "Solon Belliol",
+          "damage": 14,
+          "source": "Solomon Veshka",
+          "method": "Sweeping Glass Sword",
+          "is_downed": true,
+          "is_self_or_friendly": false,
+          "timestamp": "4:01:36",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=14496s",
+          "quote": "the chain one you get hit for 14. are you dead... i'm gone"
+        },
+        {
+          "id": "dtk-s13-24",
+          "character": "Aukan Skybreaker",
+          "damage": 30,
+          "source": "Solomon's Coin Gauntlet",
+          "method": "Mental Shockwave",
+          "is_downed": true,
+          "is_self_or_friendly": false,
+          "timestamp": "4:36:47",
+          "yt_url": "https://www.youtube.com/watch?v=paM6zoRWTBc&t=16607s",
+          "quote": "As you take 30 points of damage and you fall to the ground... 30 knocks me out."
+        }
+      ]
+    },
+    {
+      "session_id": "s14",
+      "session_label": "Session 14",
+      "had_damage_taken": false,
+      "events": []
+    },
+    {
+      "session_id": "s15",
+      "session_label": "Session 15",
+      "had_damage_taken": true,
+      "events": [
+        {
+          "id": "dtk-s15-1",
+          "character": "Malcolm Hex",
+          "damage": 2,
+          "source": "The Going Gary (Railgun)",
+          "method": "Superheated Railgun Barrel (Fire)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:56:40",
+          "yt_url": "https://www.youtube.com/watch?v=y_pvy2jd_ZQ&t=3400s",
+          "quote": "You take two points of fire damage."
+        },
+        {
+          "id": "dtk-s15-2",
+          "character": "Malcolm Hex",
+          "damage": 6,
+          "source": "The Going Gary (Railgun)",
+          "method": "Railgun Lightning Discharge",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:56:40",
+          "yt_url": "https://www.youtube.com/watch?v=y_pvy2jd_ZQ&t=3400s",
+          "quote": "And you take six points of lightning damage."
+        },
+        {
+          "id": "dtk-s15-3",
+          "character": "Aukan Skybreaker",
+          "damage": 4,
+          "source": "The Going Gary (Railgun)",
+          "method": "Railgun Thunderclap (Thunder)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:56:50",
+          "yt_url": "https://www.youtube.com/watch?v=y_pvy2jd_ZQ&t=3410s",
+          "quote": "And then everybody else from this sheer thunder, you guys take four points of thunder damage as your brain is rattled."
+        },
+        {
+          "id": "dtk-s15-4",
+          "character": "Joe Man Guy",
+          "damage": 4,
+          "source": "The Going Gary (Railgun)",
+          "method": "Railgun Thunderclap (Thunder)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:56:50",
+          "yt_url": "https://www.youtube.com/watch?v=y_pvy2jd_ZQ&t=3410s",
+          "quote": "And then everybody else from this sheer thunder, you guys take four points of thunder damage as your brain is rattled."
+        },
+        {
+          "id": "dtk-s15-5",
+          "character": "Kainis Starling",
+          "damage": 4,
+          "source": "The Going Gary (Railgun)",
+          "method": "Railgun Thunderclap (Thunder)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:56:50",
+          "yt_url": "https://www.youtube.com/watch?v=y_pvy2jd_ZQ&t=3410s",
+          "quote": "how much damage did you take kanis i lost four total"
+        },
+        {
+          "id": "dtk-s15-6",
+          "character": "The Caramelized One",
+          "damage": 4,
+          "source": "The Going Gary (Railgun)",
+          "method": "Railgun Thunderclap (Thunder)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:56:50",
+          "yt_url": "https://www.youtube.com/watch?v=y_pvy2jd_ZQ&t=3410s",
+          "quote": "And then everybody else from this sheer thunder, you guys take four points of thunder damage as your brain is rattled."
+        },
+        {
+          "id": "dtk-s15-7",
+          "character": "Tiberius Netanyahu",
+          "damage": 4,
+          "source": "The Going Gary (Railgun)",
+          "method": "Railgun Thunderclap (Thunder)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:56:50",
+          "yt_url": "https://www.youtube.com/watch?v=y_pvy2jd_ZQ&t=3410s",
+          "quote": "you guys both just got the real damage you both of you guys felt was the sound of the thunderclap breaking the sound barrier"
+        },
+        {
+          "id": "dtk-s15-8",
+          "character": "The Caramelized One",
+          "damage": 9,
+          "source": "Tsunami Wave (Railgun & Lagiacrus)",
+          "method": "Tsunami Wave Impact (Force)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:04:01",
+          "yt_url": "https://www.youtube.com/watch?v=y_pvy2jd_ZQ&t=3841s",
+          "quote": "you take nine points of force damage as you are launched as wave onto the boat."
+        },
+        {
+          "id": "dtk-s15-9",
+          "character": "Aukan Skybreaker",
+          "damage": 15,
+          "source": "Tsunami Wave (Railgun & Lagiacrus)",
+          "method": "Tsunami Wave Impact (Force)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:05:38",
+          "yt_url": "https://www.youtube.com/watch?v=y_pvy2jd_ZQ&t=3938s",
+          "quote": "you take 15 points of force damage as this wave of water hits you"
+        },
+        {
+          "id": "dtk-s15-10",
+          "character": "The Caramelized One",
+          "damage": 4,
+          "source": "Tsunami Wave (Railgun & Lagiacrus)",
+          "method": "Slammed into Mast by Wave (Force)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:07:03",
+          "yt_url": "https://www.youtube.com/watch?v=y_pvy2jd_ZQ&t=4023s",
+          "quote": "You take four points of force damage, but you're no longer being pushed back."
+        },
+        {
+          "id": "dtk-s15-11",
+          "character": "Tiberius Netanyahu",
+          "damage": 10,
+          "source": "The Sundered Plume (Self-Burn)",
+          "method": "Imperial Heal (HP Drain)",
+          "is_downed": false,
+          "is_self_or_friendly": true,
+          "timestamp": "1:16:23",
+          "yt_url": "https://www.youtube.com/watch?v=y_pvy2jd_ZQ&t=4583s",
+          "quote": "you feel what is essentially 10 HP from you get zapped turn with the magical power and like super charge your your lay on hands"
+        },
+        {
+          "id": "dtk-s15-12",
+          "character": "Malcolm Hex",
+          "damage": 14,
+          "source": "The Caramelized One (Friendly Fire)",
+          "method": "Dewdrop Laser Blast (Radiant)",
+          "is_downed": false,
+          "is_self_or_friendly": true,
+          "timestamp": "1:23:36",
+          "yt_url": "https://www.youtube.com/watch?v=y_pvy2jd_ZQ&t=5016s",
+          "quote": "Malcolm X, you take 14 points of random damage."
+        },
+        {
+          "id": "dtk-s15-13",
+          "character": "Aukan Skybreaker",
+          "damage": 15,
+          "source": "Lagiacrus",
+          "method": "Electrified Body Discharge (Lightning)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:50:22",
+          "yt_url": "https://www.youtube.com/watch?v=y_pvy2jd_ZQ&t=6622s",
+          "quote": "On a 13, you take 15 points of liking difference."
+        },
+        {
+          "id": "dtk-s15-14",
+          "character": "Joe Man Guy",
+          "damage": 17,
+          "source": "Lagiacrus",
+          "method": "Lightning Ball",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:51:35",
+          "yt_url": "https://www.youtube.com/watch?v=y_pvy2jd_ZQ&t=6695s",
+          "quote": "17 points of lightning damage as you feel your entire body start to lock up and unlock from the energy coursing through you."
+        }
+      ]
+    },
+    {
+      "session_id": "s16",
+      "session_label": "Session 16",
+      "had_damage_taken": true,
+      "events": [
+        {
+          "id": "dtk-s16-1",
+          "character": "Malcolm Hex",
+          "damage": 4,
+          "source": "Sun-and-Moon Coin",
+          "method": "Stray Lightning Bolt (Thunder)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:37:25",
+          "yt_url": "https://www.youtube.com/watch?v=O12XKUphYsA&t=5845s",
+          "quote": "Wait, how much? Four points of thunder damage."
+        },
+        {
+          "id": "dtk-s16-2",
+          "character": "Malcolm Hex",
+          "damage": 6,
+          "source": "Mimic Knife",
+          "method": "Bite (Piercing)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:57:19",
+          "yt_url": "https://www.youtube.com/watch?v=O12XKUphYsA&t=14239s",
+          "quote": "Eddie takes six points of piercing damage."
+        }
+      ]
+    },
+    {
+      "session_id": "s17",
+      "session_label": "Session 17",
+      "had_damage_taken": true,
+      "events": [
+        {
+          "id": "dtk-s17-1",
+          "character": "Tiberius Netanyahu",
+          "damage": 40,
+          "source": "The Sundered Plume (Self-Burn)",
+          "method": "The Sundered Plume HP Burn (4x10 HP)",
+          "is_downed": false,
+          "is_self_or_friendly": true,
+          "timestamp": "1:32:05",
+          "yt_url": "https://www.youtube.com/watch?v=-bStUiKzThw&t=5525s",
+          "quote": "lost 40 hit points in one turn."
+        },
+        {
+          "id": "dtk-s17-2",
+          "character": "The Caramelized One",
+          "damage": 7,
+          "source": "Tiberius Netanyahu (Friendly Fire)",
+          "method": "Thrown Shield",
+          "is_downed": false,
+          "is_self_or_friendly": true,
+          "timestamp": "3:19:47",
+          "yt_url": "https://www.youtube.com/watch?v=-bStUiKzThw&t=11987s",
+          "quote": "you take uh uh seven points of damage straight to the head"
+        },
+        {
+          "id": "dtk-s17-3",
+          "character": "Malcolm Hex",
+          "damage": 18,
+          "source": "Summoned Fairy",
+          "method": "Sewing Needles",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:20:54",
+          "yt_url": "https://www.youtube.com/watch?v=-bStUiKzThw&t=12054s",
+          "quote": "you have currently lost uh 18 points of health as it is just assaulting your head"
+        },
+        {
+          "id": "dtk-s17-4",
+          "character": "Malcolm Hex",
+          "damage": 14,
+          "source": "Tiberius Netanyahu (Friendly Fire) & Summoned Fairy Spell Backlash",
+          "method": "Thrown Shield + Interrupted Spell Backlash (2d12)",
+          "is_downed": false,
+          "is_self_or_friendly": true,
+          "timestamp": "3:27:39",
+          "yt_url": "https://www.youtube.com/watch?v=-bStUiKzThw&t=12459s",
+          "quote": "14 on the 14 on the 14 ... You are at 5 HP. ... I've taken 32 points of damage in the course of 5 minutes."
+        }
+      ]
+    },
+    {
+      "session_id": "s18",
+      "session_label": "Session 18",
+      "had_damage_taken": false,
+      "events": []
+    },
+    {
+      "session_id": "s19",
+      "session_label": "Session 19",
+      "had_damage_taken": true,
+      "events": [
+        {
+          "id": "dtk-s19-1",
+          "character": "Malcolm Hex",
+          "damage": 7,
+          "source": "Spree",
+          "method": "Dissonant Whispers",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:13:58",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=4438s",
+          "quote": "It's going to be seven points of psychic damage."
+        },
+        {
+          "id": "dtk-s19-2",
+          "character": "Malcolm Hex",
+          "damage": 6,
+          "source": "Spree",
+          "method": "Telekinetic Crush",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:18:28",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=4708s",
+          "quote": "she does six points of force damage"
+        },
+        {
+          "id": "dtk-s19-3",
+          "character": "Malcolm Hex",
+          "damage": 20,
+          "source": "Spree",
+          "method": "Telekinesis Slam (Sandworm Form)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:22:40",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=4960s",
+          "quote": "You're going to take 20 points of damage."
+        },
+        {
+          "id": "dtk-s19-4",
+          "character": "Malcolm Hex",
+          "damage": 40,
+          "source": "Spree",
+          "method": "Telekinetic Crush (Sandworm Form)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:27:59",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=5279s",
+          "quote": "She does 40 points of force damage to you. You get crushed into the ground."
+        },
+        {
+          "id": "dtk-s19-5",
+          "character": "Malcolm Hex",
+          "damage": 6,
+          "source": "Spree",
+          "method": "Mind Sliver",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:29:04",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=5344s",
+          "quote": "You're gonna take six points of psychic damage."
+        },
+        {
+          "id": "dtk-s19-6",
+          "character": "Malcolm Hex",
+          "damage": 7,
+          "source": "Spree",
+          "method": "Psionic Throat Grab (2 psychic + 5 force)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:35:39",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=5739s",
+          "quote": "Which will just be two points. ... And half force. ... Which is five points."
+        },
+        {
+          "id": "dtk-s19-7",
+          "character": "Malcolm Hex",
+          "damage": 9,
+          "source": "Spree",
+          "method": "Tasha's Mind Whip",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:38:37",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=5917s",
+          "quote": "However it will be 9 points of psychic damage."
+        },
+        {
+          "id": "dtk-s19-8",
+          "character": "Tiberius Netanyahu",
+          "damage": 9,
+          "source": "Coraxx",
+          "method": "Dropkick / Grapple Strike (20 reduced by 11)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:07:25",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=7645s",
+          "quote": "he's going to do 20 points of ... bludgeon damage / minus 11 damage / it's 11 you say he did 20 so is that 9"
+        },
+        {
+          "id": "dtk-s19-9",
+          "character": "Tiberius Netanyahu",
+          "damage": 2,
+          "source": "Coraxx",
+          "method": "Scorching Skin (Grapple Burn)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:08:21",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=7701s",
+          "quote": "it burns you for two points of fire damage."
+        },
+        {
+          "id": "dtk-s19-10",
+          "character": "Tiberius Netanyahu",
+          "damage": 6,
+          "source": "Coraxx",
+          "method": "Clothesline",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:14:52",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=8092s",
+          "quote": "this forearm cracks across your face, taking 6 points of bludgeoning damage."
+        },
+        {
+          "id": "dtk-s19-11",
+          "character": "Tiberius Netanyahu",
+          "damage": 3,
+          "source": "Coraxx",
+          "method": "Punch",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:19:48",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=8388s",
+          "quote": "non at natural 21 will hit you for three points of bludgeoning"
+        },
+        {
+          "id": "dtk-s19-12",
+          "character": "Tiberius Netanyahu",
+          "damage": 6,
+          "source": "Coraxx",
+          "method": "Rock Face Slam (14 reduced by 8)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:20:16",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=8416s",
+          "quote": "hits you for 14 points of bludgeon damage across the rock face ... I'll react. and reduce it by eight"
+        },
+        {
+          "id": "dtk-s19-13",
+          "character": "Tiberius Netanyahu",
+          "damage": 7,
+          "source": "Coraxx",
+          "method": "Sky Throw / Ground Slam",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:21:19",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=8479s",
+          "quote": "however you do take another seven points of bludgeon damage"
+        },
+        {
+          "id": "dtk-s19-14",
+          "character": "Tiberius Netanyahu",
+          "damage": 2,
+          "source": "Coraxx",
+          "method": "Haymaker",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:25:18",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=8718s",
+          "quote": "as you only take two points of bludgeoning damage two yep two"
+        },
+        {
+          "id": "dtk-s19-15",
+          "character": "Tiberius Netanyahu",
+          "damage": 8,
+          "source": "Coraxx",
+          "method": "Throw into Rocks",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:28:21",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=8901s",
+          "quote": "You take 8 points of bludgeoning damage from hitting the rocks."
+        },
+        {
+          "id": "dtk-s19-16",
+          "character": "Tiberius Netanyahu",
+          "damage": 12,
+          "source": "Coraxx",
+          "method": "Second Form Uppercut (8 bludgeoning + 4 fire)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:33:12",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=9192s",
+          "quote": "you take 8 points of bludgeoning damage, and 4 points of fire damage"
+        },
+        {
+          "id": "dtk-s19-17",
+          "character": "Tiberius Netanyahu",
+          "damage": 23,
+          "source": "Coraxx",
+          "method": "Second Form Sternum Punch (19 bludgeoning + 4 fire)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:34:08",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=9248s",
+          "quote": "19 points of bludgeoning. Another four points of fire damage"
+        },
+        {
+          "id": "dtk-s19-18",
+          "character": "Tiberius Netanyahu",
+          "damage": 10,
+          "source": "Coraxx",
+          "method": "Third Form Right Hook",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:41:51",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=9711s",
+          "quote": "First punch, this right hook. 10 points of bludgeoning."
+        },
+        {
+          "id": "dtk-s19-19",
+          "character": "Tiberius Netanyahu",
+          "damage": 11,
+          "source": "Coraxx",
+          "method": "Third Form Uppercut",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:42:04",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=9724s",
+          "quote": "Uppercut, 11 points of bludgeoning damage."
+        },
+        {
+          "id": "dtk-s19-20",
+          "character": "Tiberius Netanyahu",
+          "damage": 8,
+          "source": "Coraxx",
+          "method": "Third Form Suplex",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:46:43",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=10003s",
+          "quote": "You will take 8 points of bludgeoning damage."
+        },
+        {
+          "id": "dtk-s19-21",
+          "character": "Tiberius Netanyahu",
+          "damage": 25,
+          "source": "Coraxx",
+          "method": "Third Form Spinning Piledriver",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:47:26",
+          "yt_url": "https://www.youtube.com/watch?v=8mhYwl9TUd0&t=10046s",
+          "quote": "This will do 25 points of damage to you."
+        }
+      ]
+    },
+    {
+      "session_id": "s20",
+      "session_label": "Session 20",
+      "had_damage_taken": true,
+      "events": [
+        {
+          "id": "dtk-s20-1",
+          "character": "Tiberius Netanyahu",
+          "damage": 9,
+          "source": "Pitchfork Goblin",
+          "method": "Heated Staff Fire Leakage",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:49:31",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=2971s",
+          "quote": "As the flame comes up, your hand starts to burn. and you will take 9 points of fire damage."
+        },
+        {
+          "id": "dtk-s20-2",
+          "character": "Solon Belliol",
+          "damage": 9,
+          "source": "Zephyr",
+          "method": "Twin Sword Slashes (after Deflect Attack)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:38:45",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=5925s",
+          "quote": "one point of electricity does go through... He's going to then slide his second sword from the early attack and slash across your back... So in total, you will take nine points of damage."
+        },
+        {
+          "id": "dtk-s20-3",
+          "character": "Solon Belliol",
+          "damage": 3,
+          "source": "Zephyr",
+          "method": "Suplex",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:51:15",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=6675s",
+          "quote": "you take 3 points of bludgeoning damage as you hit the ground"
+        },
+        {
+          "id": "dtk-s20-4",
+          "character": "Solon Belliol",
+          "damage": 19,
+          "source": "Zephyr",
+          "method": "70-Foot Lightning Line",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:55:47",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=6947s",
+          "quote": "You guys are gonna watch as the soul who has currently been manhandling this previous champion of this round get hit for 19 points of lightning damage."
+        },
+        {
+          "id": "dtk-s20-5",
+          "character": "Joe Man Guy",
+          "damage": 4,
+          "source": "Sir Lemino",
+          "method": "Diving Sword Slash",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:21:13",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=8473s",
+          "quote": "will be taking four points of slashing damage as he spins around to do another"
+        },
+        {
+          "id": "dtk-s20-6",
+          "character": "Joe Man Guy",
+          "damage": 4,
+          "source": "Sir Lemino",
+          "method": "Sword Slash",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:21:24",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=8484s",
+          "quote": "This slash slashes across your chest plate again, and you're going to take another four points of slashing damage"
+        },
+        {
+          "id": "dtk-s20-7",
+          "character": "Joe Man Guy",
+          "damage": 5,
+          "source": "Sir Lemino",
+          "method": "Winged Dive-Attack Bonus Slashing Damage",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:22:19",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=8539s",
+          "quote": "From his rocketing down towards you with the speed and power of the winged boots and his sword, he will do an additional five points of slashing damage."
+        },
+        {
+          "id": "dtk-s20-8",
+          "character": "Joe Man Guy",
+          "damage": 2,
+          "source": "Sir Lemino",
+          "method": "Opportunity Attack Slash",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:27:44",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=8864s",
+          "quote": "He will do... How many? Two."
+        },
+        {
+          "id": "dtk-s20-9",
+          "character": "Joe Man Guy",
+          "damage": 2,
+          "source": "Sir Lemino",
+          "method": "Thrown Sword",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:30:05",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=9005s",
+          "quote": "now you get hit for two points of piercing damage"
+        },
+        {
+          "id": "dtk-s20-10",
+          "character": "Joe Man Guy",
+          "damage": 6,
+          "source": "Sir Lemino",
+          "method": "Thunderous Smite (Radiant)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:30:38",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=9038s",
+          "quote": "you get hit with essentially a thunderous smite from his blade / i got pretty low on this roll as it does six points of uh radiant damage"
+        },
+        {
+          "id": "dtk-s20-11",
+          "character": "Joe Man Guy",
+          "damage": 12,
+          "source": "Sir Lemino",
+          "method": "Combined Battleaxe Slash (Crit)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:38:52",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=9532s",
+          "quote": "becomes a 12 as you get cut across / the belly for 12 points of damage."
+        },
+        {
+          "id": "dtk-s20-12",
+          "character": "Joe Man Guy",
+          "damage": 11,
+          "source": "Sir Lemino",
+          "method": "Blue Light Axe Wave (Halved on Save)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:48:05",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=10085s",
+          "quote": "On a 17, you will take half damage... This will do 22 points of / damage, halved to 11."
+        },
+        {
+          "id": "dtk-s20-13",
+          "character": "Yan Shi",
+          "damage": 4,
+          "source": "Golden Eclipse Dark Elf Ninja",
+          "method": "Poison Blowdart",
+          "is_downed": true,
+          "is_self_or_friendly": false,
+          "timestamp": "3:24:53",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=12293s",
+          "quote": "He is unconscious and he takes He takes four points of poison damage And he is now poisoned"
+        },
+        {
+          "id": "dtk-s20-14",
+          "character": "Kainis Starling",
+          "damage": 2,
+          "source": "Golden Eclipse Dark Elf Ninja",
+          "method": "Caltrops",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "3:35:11",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=12911s",
+          "quote": "However, the cow drops stab into your foot and you take two points of piercing damage."
+        },
+        {
+          "id": "dtk-s20-15",
+          "character": "The Caramelized One",
+          "damage": 14,
+          "source": "Golden Eclipse Dark Elf Ninja",
+          "method": "Kunai Throw (Crit)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "4:02:45",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=14565s",
+          "quote": "one of these was a natural 20... the first one to the cranium / does 14 points of piercing damage"
+        },
+        {
+          "id": "dtk-s20-16",
+          "character": "The Caramelized One",
+          "damage": 6,
+          "source": "Golden Eclipse Dark Elf Ninja",
+          "method": "Kunai Throw",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "4:51:05",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=17465s",
+          "quote": "One of these hits normally for... 6 points of piercing damage."
+        },
+        {
+          "id": "dtk-s20-17",
+          "character": "The Caramelized One",
+          "damage": 12,
+          "source": "Golden Eclipse Dark Elf Ninja",
+          "method": "Kunai Throw (Crit)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "4:51:15",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=17475s",
+          "quote": "it hits right next to it for a combined total of... 12 points of piercing damage Wait total / 12 plus the previous number"
+        },
+        {
+          "id": "dtk-s20-18",
+          "character": "Aukan Skybreaker",
+          "damage": 18,
+          "source": "Bastion Vane",
+          "method": "Warhammer Strike (Crit)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "4:54:38",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=17678s",
+          "quote": "That is a natural 20... This hits you for 18 points split evenly between bludgeoning and radiant. So 9 and 9."
+        },
+        {
+          "id": "dtk-s20-19",
+          "character": "Aukan Skybreaker",
+          "damage": 30,
+          "source": "Bastion Vane",
+          "method": "Gravity-Well Divine Smite",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "5:18:45",
+          "yt_url": "https://www.youtube.com/watch?v=QafQmyAeRtY&t=19125s",
+          "quote": "You get flashbangs burned and almost pulled apart as 30 points of damage / comes your way. of radiance of fire of gravity of force."
+        }
+      ]
+    },
+    {
+      "session_id": "s21",
+      "session_label": "Session 21",
+      "had_damage_taken": true,
+      "events": [
+        {
+          "id": "dtk-s21-1",
+          "character": "Joe Man Guy",
+          "damage": 3,
+          "source": "Shirak's Office Fire Trap",
+          "method": "Door Hinge Explosion Trap",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:46:45",
+          "yt_url": "https://www.youtube.com/watch?v=ZkMWUvccue4&t=6405s",
+          "quote": "an explosion rips in front of your face... You've only taken three points of fire damage."
+        }
+      ]
+    },
+    {
+      "session_id": "s22",
+      "session_label": "Session 22",
+      "had_damage_taken": true,
+      "events": [
+        {
+          "id": "dtk-s22-1",
+          "character": "Yan Shi",
+          "damage": 1,
+          "source": "Wrath's Containment Seal",
+          "method": "Burning Runic Seal Paper",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:23:38",
+          "yt_url": "https://www.youtube.com/watch?v=QRVZ99CUZqg&t=1418s",
+          "quote": "it ignites into a flame in your hand... With that burn, you only take one point of flame damage. upon your hand"
+        },
+        {
+          "id": "dtk-s22-2",
+          "character": "The Caramelized One",
+          "damage": 6,
+          "source": "Wrath",
+          "method": "Building Explosion Through Wall",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:33:39",
+          "yt_url": "https://www.youtube.com/watch?v=QRVZ99CUZqg&t=2019s",
+          "quote": "The caramelized one your armor is going to lessen the damage you take however you will still take / Six points of bludgeoning damage being rocketed through the building's wall"
+        },
+        {
+          "id": "dtk-s22-3",
+          "character": "Yan Shi",
+          "damage": 7,
+          "source": "Wrath",
+          "method": "Ambush Tackle",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:33:59",
+          "yt_url": "https://www.youtube.com/watch?v=QRVZ99CUZqg&t=2039s",
+          "quote": "the sheer impact from you being pushed or almost tackled into this place as you take seven points of bludgeoning damage"
+        },
+        {
+          "id": "dtk-s22-4",
+          "character": "Yan Shi",
+          "damage": 8,
+          "source": "Wrath",
+          "method": "Five-Clawed Brand",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "0:37:40",
+          "yt_url": "https://www.youtube.com/watch?v=QRVZ99CUZqg&t=2260s",
+          "quote": "you feel the five indents being punctured into your body into your soul itself you feel it burn from where it connected and you take an additional eight points / of damage"
+        },
+        {
+          "id": "dtk-s22-5",
+          "character": "Kainis Starling",
+          "damage": 15,
+          "source": "Secret Tower Room Trap",
+          "method": "Wall of Force Trap",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "1:54:39",
+          "yt_url": "https://www.youtube.com/watch?v=QRVZ99CUZqg&t=6879s",
+          "quote": "wall of force... she is sent flying backwards... you crash through this bookcase um you take 15 points of damage"
+        },
+        {
+          "id": "dtk-s22-6",
+          "character": "Yan Shi",
+          "damage": 25,
+          "source": "Wrath's Brand / Suitcase Realm",
+          "method": "Soul-Burning Punctures in Suitcase Realm",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "2:41:48",
+          "yt_url": "https://www.youtube.com/watch?v=QRVZ99CUZqg&t=9708s",
+          "quote": "Yanxi as you're screaming, raving in pain you take 25 points of psychic damage"
+        },
+        {
+          "id": "dtk-s22-7",
+          "character": "Yan Shi",
+          "damage": 20,
+          "source": "Wrath's Brand",
+          "method": "Curse Backlash (Speaking Wrath's Name)",
+          "is_downed": false,
+          "is_self_or_friendly": false,
+          "timestamp": "4:27:59",
+          "yt_url": "https://www.youtube.com/watch?v=QRVZ99CUZqg&t=16079s",
+          "quote": "you watch as yanshi buckles over and vomits black bile as he takes 20 points of psychic damage"
+        }
+      ]
+    }
+  ]
+};
