@@ -3577,23 +3577,108 @@
       border: 1px solid rgba(229, 197, 123, 0.28) !important;
       background: #12171C !important;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
-      overflow: hidden !important;
+      overflow: visible !important;
+      position: relative !important;
+      z-index: 25 !important;
       margin-bottom: 36px !important;
     }
 
     .home-hero-bg {
       opacity: 0.44 !important;
       filter: saturate(1.08) contrast(1.05) !important;
-      transform: scale(1.02);
-      transition: transform 0.8s ease;
+      border-radius: 14px !important;
+      clip-path: inset(0 round 14px) !important;
+      transform: none !important;
+      transition: opacity 0.4s ease;
+    }
+
+    .home-hero:hover .home-hero-bg {
+      transform: none !important;
+      opacity: 0.50 !important;
     }
 
     .home-hero-overlay {
       background:
         radial-gradient(ellipse at center, rgba(18, 23, 28, 0.62) 0%, rgba(18, 23, 28, 0.90) 80%),
         linear-gradient(180deg, rgba(18, 23, 28, 0.55) 0%, rgba(18, 23, 28, 0.86) 65%, rgba(18, 23, 28, 0.98) 100%) !important;
+      border-radius: 14px !important;
       padding: 52px 44px 36px !important;
       gap: 16px !important;
+    }
+
+    .home-search-wrap {
+      position: relative !important;
+      z-index: 95 !important;
+    }
+
+    .home-search-dropdown {
+      z-index: 160 !important;
+      max-height: 390px !important;
+      background: rgba(16, 20, 30, 0.98) !important;
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(229, 197, 123, 0.42) !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88) !important;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #CBD5E1;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+    .search-clear-btn:hover {
+      background: rgba(229, 197, 123, 0.25);
+      color: #fff;
+    }
+    .search-clear-btn.visible {
+      display: inline-flex;
+    }
+    .home-search-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .home-search-row:hover,
+    .home-search-row.kb-active {
+      background: rgba(229, 197, 123, 0.14) !important;
+      border-color: rgba(229, 197, 123, 0.38) !important;
+    }
+    .dd-item-btn.kb-active {
+      background: rgba(229, 197, 123, 0.18) !important;
+      border-color: rgba(229, 197, 123, 0.65) !important;
+    }
+    .search-snippet {
+      font-size: 0.7rem;
+      color: #9FB0C0;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .search-snippet mark {
+      background: rgba(229, 197, 123, 0.28);
+      color: #FEF3C7;
+      border-radius: 3px;
+      padding: 0 2px;
     }
 
     .home-eyebrow {
@@ -5069,21 +5154,25 @@
 
     <div class="nav-right-cluster">
       <!-- Global Quick-Jump Dropdown Search -->
-      <div class="nav-dd-wrap" id="dd-wrap-quickjump">
+      <div class="nav-dd-wrap" id="dd-wrap-quickjump" style="position:relative;">
         <input
           id="top-quick-search"
           class="dd-filter-input"
-          style="width:210px; background:#0b0c10; border-color:rgba(197,168,105,0.28);"
+          style="width:210px; padding-right:28px !important; background:#0b0c10; border-color:rgba(197,168,105,0.28);"
           type="text"
-          placeholder="Search codex..."
+          autocomplete="off"
+          placeholder="Search codex... (Ctrl+K)"
+          onclick="openQuickJumpDropdown(this.value)"
           onfocus="openQuickJumpDropdown(this.value)"
           oninput="openQuickJumpDropdown(this.value)"
+          onkeydown="onTopQuickSearchKeydown(event)"
         />
-        <div class="nav-dd-menu align-right" id="dd-menu-quickjump" style="width:460px;">
+        <button id="top-search-clear-btn" class="search-clear-btn" type="button" title="Clear search" onclick="clearTopQuickSearch(event)">✕</button>
+        <div class="nav-dd-menu align-right" id="dd-menu-quickjump" style="width:480px; max-width:calc(100vw - 24px);">
           <div class="dd-menu-header">
             <div class="dd-menu-toprow">
               <span class="dd-menu-title">Codex Search</span>
-              <span style="font-size:0.72rem; color:var(--text-muted);" id="quickjump-count-label">All Entries</span>
+              <span style="font-size:0.72rem; color:var(--text-muted);" id="quickjump-count-label">All Entries • ↑↓ &amp; Enter</span>
             </div>
           </div>
           <div class="dd-menu-body" id="quickjump-results-body" style="max-height:62vh;"></div>
@@ -6593,10 +6682,115 @@
       ["world", "party", "pantheon", "npcs", "systems", "sessions"].forEach(k => renderDropdownBody(k));
     }
 
+    // ==================== UNIFIED SMART SEARCH ENGINE (RELEVANCE RANKING + KEYBOARD NAV) ====================
+    let topSearchKbIdx = -1;
+    let homeSearchKbIdx = -1;
+
+    function extractSearchSnippet(content, query) {
+      if (!content || !query) return "";
+      const plain = content
+        .replace(/!\[[^\]]*\]\([^)]+\)/g, " ")
+        .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, "$2")
+        .replace(/\[\[([^\]]+)\]\]/g, "$1")
+        .replace(/[#*_`>|]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      const idx = plain.toLowerCase().indexOf(query);
+      if (idx === -1) return "";
+      const start = Math.max(0, idx - 34);
+      const end = Math.min(plain.length, idx + query.length + 64);
+      const raw = (start > 0 ? "…" : "") + plain.slice(start, end) + (end < plain.length ? "…" : "");
+      const escaped = escapeHtml(raw);
+      const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig");
+      return escaped.replace(re, "<mark>$1</mark>");
+    }
+
+    function rankSearchNotes(queryStr, limit = 36) {
+      const q = (queryStr || "").trim().toLowerCase();
+      if (!q) {
+        return notes
+          .filter(n => n.id !== "traum-home")
+          .slice()
+          .sort((a, b) => (a.order || 100) - (b.order || 100) || a.title.localeCompare(b.title))
+          .slice(0, limit)
+          .map(n => ({ note: n, score: 0, snippet: "" }));
+      }
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const wordRe = new RegExp(`\\b${escapedQ}`, "i");
+      const includeHome = q === "home" || q.includes("living dream");
+
+      const scored = [];
+      for (const n of notes) {
+        if (n.id === "traum-home" && !includeHome) continue;
+        const tl = (n.title || "").toLowerCase();
+        const baseTitle = tl.replace(/\s*\([^)]*\)/g, "").trim();
+        const sg = (n.subgroup || "").toLowerCase();
+        const fl = (n.folder || "").toLowerCase();
+        const tags = (n.tags || []).map(t => String(t).toLowerCase());
+        const body = (n.content || "").toLowerCase();
+
+        let score = 0;
+        let matchedTitle = false;
+
+        if (tl === q || baseTitle === q) {
+          score += 2000;
+          matchedTitle = true;
+        } else if (tl.startsWith(q) || baseTitle.startsWith(q)) {
+          score += 1200 - Math.min(140, tl.length);
+          matchedTitle = true;
+        } else if (wordRe.test(tl)) {
+          score += 850 - Math.min(120, tl.length);
+          matchedTitle = true;
+        } else if (tl.includes(q)) {
+          score += 620 - Math.min(80, tl.length);
+          matchedTitle = true;
+        } else if (tokens.length > 1 && tokens.every(t => tl.includes(t))) {
+          score += 520 - Math.min(60, tl.length);
+          matchedTitle = true;
+        }
+
+        if (tags.some(t => t === q || t.includes(q))) score += 240;
+        if (sg.includes(q) || fl.includes(q)) score += 180;
+
+        let matchedBody = false;
+        if (body.includes(q)) {
+          matchedBody = true;
+          score += 140;
+          // Boost slightly for non-session reference pages when searching an entity name
+          if (n.folder !== "09 - Session Logs" && n.folder !== "08 - This Week In Traum (TWIT)") {
+            score += 35;
+          }
+        } else if (tokens.length > 1 && tokens.every(t => tl.includes(t) || body.includes(t) || tags.some(tg => tg.includes(t)))) {
+          matchedBody = true;
+          score += 95;
+        }
+
+        if (score > 0) {
+          const snippet = !matchedTitle && matchedBody ? extractSearchSnippet(n.content, q) : "";
+          scored.push({ note: n, score, snippet });
+        }
+      }
+
+      scored.sort((a, b) => b.score - a.score || (a.note.order || 100) - (b.note.order || 100) || a.note.title.localeCompare(b.note.title));
+      return scored.slice(0, limit);
+    }
+
+    function clearTopQuickSearch(ev) {
+      if (ev) ev.stopPropagation();
+      const inp = document.getElementById("top-quick-search");
+      if (inp) {
+        inp.value = "";
+        inp.focus();
+      }
+      openQuickJumpDropdown("");
+    }
+
     function openQuickJumpDropdown(queryStr) {
       const wrap = document.getElementById("dd-wrap-quickjump");
       const bodyEl = document.getElementById("quickjump-results-body");
       const countLbl = document.getElementById("quickjump-count-label");
+      const clearBtn = document.getElementById("top-search-clear-btn");
       if (!wrap || !bodyEl) return;
 
       document.querySelectorAll(".nav-dd-wrap.open").forEach(el => {
@@ -6604,31 +6798,78 @@
       });
       wrap.classList.add("open");
 
-      const q = (queryStr || "").trim().toLowerCase();
-      const matched = notes
-        .filter(n => {
-          if (!q) return true;
-          return (
-            n.title.toLowerCase().includes(q) ||
-            (n.subgroup || "").toLowerCase().includes(q) ||
-            (n.folder || "").toLowerCase().includes(q) ||
-            (n.tags || []).some(t => t.toLowerCase().includes(q)) ||
-            n.content.toLowerCase().includes(q)
-          );
-        })
-        .sort((a, b) => {
-          if (q) {
-            const aStarts = a.title.toLowerCase().startsWith(q) ? 0 : (a.title.toLowerCase().includes(q) ? 1 : 2);
-            const bStarts = b.title.toLowerCase().startsWith(q) ? 0 : (b.title.toLowerCase().includes(q) ? 1 : 2);
-            if (aStarts !== bStarts) return aStarts - bStarts;
-          }
-          return (a.order || 100) - (b.order || 100);
-        })
-        .slice(0, 36);
+      const q = (queryStr || "").trim();
+      if (clearBtn) clearBtn.classList.toggle("visible", q.length > 0);
 
-      if (countLbl) countLbl.textContent = q ? `${matched.length} matches` : `${notes.length} Entries`;
-      bodyEl.innerHTML = `<div class="dd-cards-grid">${matched.map(n => buildDropdownItemCard(n, "", false)).join("")}</div>`;
+      const ranked = rankSearchNotes(q, 36);
+      topSearchKbIdx = ranked.length && q ? 0 : -1;
+
+      if (countLbl) {
+        countLbl.textContent = q
+          ? `${ranked.length} ${ranked.length === 1 ? "match" : "matches"} • Enter to open`
+          : `${notes.length} Entries`;
+      }
+
+      if (!ranked.length) {
+        bodyEl.innerHTML = `<div style="padding:18px 14px; text-align:center; color:var(--text-muted); font-size:0.84rem;">No codex entries matched “<strong>${escapeHtml(q)}</strong>”.</div>`;
+        return;
+      }
+
+      bodyEl.innerHTML = `<div class="dd-cards-grid">${ranked.map((r, i) => {
+        const card = buildDropdownItemCard(r.note, "", false);
+        let enhanced = card;
+        if (i === topSearchKbIdx) {
+          enhanced = enhanced.replace('class="dd-item-btn"', 'class="dd-item-btn kb-active"');
+        }
+        if (r.snippet) {
+          enhanced = enhanced.replace('</div></div></div></button>', `<div class="search-snippet">${r.snippet}</div></div></div></div></button>`);
+        }
+        return enhanced;
+      }).join("")}</div>`;
     }
+
+    function onTopQuickSearchKeydown(ev) {
+      const wrap = document.getElementById("dd-wrap-quickjump");
+      const bodyEl = document.getElementById("quickjump-results-body");
+      if (ev.key === "Escape") {
+        if (wrap) wrap.classList.remove("open");
+        ev.target.blur();
+        return;
+      }
+      const items = bodyEl ? Array.from(bodyEl.querySelectorAll(".dd-item-btn")) : [];
+      if (!items.length) return;
+
+      if (ev.key === "ArrowDown") {
+        ev.preventDefault();
+        topSearchKbIdx = (topSearchKbIdx + 1) % items.length;
+        items.forEach((el, i) => el.classList.toggle("kb-active", i === topSearchKbIdx));
+        items[topSearchKbIdx].scrollIntoView({ block: "nearest" });
+      } else if (ev.key === "ArrowUp") {
+        ev.preventDefault();
+        topSearchKbIdx = (topSearchKbIdx - 1 + items.length) % items.length;
+        items.forEach((el, i) => el.classList.toggle("kb-active", i === topSearchKbIdx));
+        items[topSearchKbIdx].scrollIntoView({ block: "nearest" });
+      } else if (ev.key === "Enter") {
+        ev.preventDefault();
+        const pick = items[topSearchKbIdx >= 0 ? topSearchKbIdx : 0];
+        if (pick) {
+          pick.click();
+          ev.target.blur();
+        }
+      }
+    }
+
+    document.addEventListener("keydown", ev => {
+      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k") {
+        ev.preventDefault();
+        const inp = document.getElementById("top-quick-search");
+        if (inp) {
+          inp.focus();
+          inp.select();
+          openQuickJumpDropdown(inp.value);
+        }
+      }
+    });
 
     // ==================== INTERACTIVE BREADCRUMB SELECTORS & PREV/NEXT ====================
     function renderInteractiveBreadcrumbs(note) {
@@ -11158,7 +11399,8 @@
             </div>
 
             <div class="home-search-wrap">
-              <input id="home-hero-search" class="home-search-input" type="text" placeholder="Search ${notes.length} entries, continents, deities, factions, or chronicles..." oninput="onHomeHeroSearch(this.value)" onfocus="onHomeHeroSearch(this.value)" />
+              <input id="home-hero-search" class="home-search-input" style="padding-right:36px !important;" type="text" autocomplete="off" placeholder="Search ${notes.length} entries, continents, deities, factions, or chronicles..." oninput="onHomeHeroSearch(this.value)" onfocus="onHomeHeroSearch(this.value)" onclick="onHomeHeroSearch(this.value)" onkeydown="onHomeHeroSearchKeydown(event)" />
+              <button id="home-search-clear-btn" class="search-clear-btn" style="right:12px;" type="button" title="Clear search" onclick="clearHomeHeroSearch(event)">✕</button>
               <div id="home-search-dropdown" class="home-search-dropdown"></div>
             </div>
 
@@ -11253,42 +11495,82 @@
       `;
     }
 
+    function clearHomeHeroSearch(ev) {
+      if (ev) ev.stopPropagation();
+      const inp = document.getElementById("home-hero-search");
+      if (inp) {
+        inp.value = "";
+        inp.focus();
+      }
+      onHomeHeroSearch("");
+    }
+
     function onHomeHeroSearch(val) {
       const dd = document.getElementById("home-search-dropdown");
+      const clearBtn = document.getElementById("home-search-clear-btn");
       if (!dd) return;
-      const q = (val || "").trim().toLowerCase();
+      const q = (val || "").trim();
+      if (clearBtn) clearBtn.classList.toggle("visible", q.length > 0);
       if (!q) {
         dd.classList.remove("open");
         dd.innerHTML = "";
+        homeSearchKbIdx = -1;
         return;
       }
-      const matches = notes
-        .filter(n => n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q))
-        .slice(0, 12);
+      const ranked = rankSearchNotes(q, 18);
+      homeSearchKbIdx = ranked.length ? 0 : -1;
 
-      if (!matches.length) {
-        dd.innerHTML = `<div style="padding:10px; font-size:0.82rem; color:var(--text-muted);">No matching lore pages found.</div>`;
+      if (!ranked.length) {
+        dd.innerHTML = `<div style="padding:12px; font-size:0.82rem; color:var(--text-muted); text-align:center;">No matching lore pages found for “<strong>${escapeHtml(q)}</strong>”.</div>`;
         dd.classList.add("open");
         return;
       }
 
-      dd.innerHTML = matches.map(m => {
+      dd.innerHTML = ranked.map((r, i) => {
+        const m = r.note;
         const img = getNotePortraitSrc(m);
         const mapEntry = findMapEntryForNoteId(m.id);
         return `
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 10px; border-radius:7px; cursor:pointer;" onmouseover="this.style.background='rgba(230,190,104,0.12)'" onmouseout="this.style.background='transparent'">
-            <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;" onclick="selectNote('${m.id}')">
-              ${img ? `<img src="${img}" style="width:32px; height:32px; border-radius:5px; object-fit:cover; border:1px solid rgba(230,190,104,0.4);" />` : `<span style="font-size:1.1rem;">📄</span>`}
-              <div style="min-width:0;">
+          <div class="home-search-row ${i === homeSearchKbIdx ? "kb-active" : ""}" data-note-id="${escapeHtml(m.id)}" onclick="document.getElementById('home-search-dropdown')?.classList.remove('open'); selectNote('${m.id}')">
+            <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
+              ${img ? `<img src="${img}" style="width:32px; height:32px; border-radius:5px; object-fit:cover; border:1px solid rgba(230,190,104,0.4); flex-shrink:0;" />` : `<span style="font-size:1.1rem; flex-shrink:0;">📄</span>`}
+              <div style="min-width:0; flex:1;">
                 <div style="font-size:0.84rem; font-weight:700; color:var(--accent-gold); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.title)}</div>
-                <div style="font-size:0.7rem; color:var(--text-muted);">${escapeHtml(m.folder.replace(/^\d+\s*-\s*/, ""))}</div>
+                <div style="font-size:0.7rem; color:var(--text-muted);">${escapeHtml(m.folder.replace(/^\d+\s*-\s*/, ""))}${m.subgroup ? ` • ${escapeHtml(m.subgroup)}` : ""}</div>
+                ${r.snippet ? `<div class="search-snippet">${r.snippet}</div>` : ""}
               </div>
             </div>
-            ${mapEntry ? `<button class="btn-sm gold-cta" style="font-size:0.7rem; padding:3px 8px;" onclick="event.stopPropagation(); openNoteOnMap('${m.id}')">🗺️ Map</button>` : ""}
+            ${mapEntry ? `<button class="btn-sm gold-cta" style="font-size:0.7rem; padding:3px 8px; flex-shrink:0;" onclick="event.stopPropagation(); document.getElementById('home-search-dropdown')?.classList.remove('open'); openNoteOnMap('${m.id}')">🗺️ Map</button>` : ""}
           </div>
         `;
       }).join("");
       dd.classList.add("open");
+    }
+
+    function onHomeHeroSearchKeydown(ev) {
+      const dd = document.getElementById("home-search-dropdown");
+      if (ev.key === "Escape") {
+        if (dd) dd.classList.remove("open");
+        ev.target.blur();
+        return;
+      }
+      const rows = dd ? Array.from(dd.querySelectorAll(".home-search-row")) : [];
+      if (!rows.length) return;
+      if (ev.key === "ArrowDown") {
+        ev.preventDefault();
+        homeSearchKbIdx = (homeSearchKbIdx + 1) % rows.length;
+        rows.forEach((el, i) => el.classList.toggle("kb-active", i === homeSearchKbIdx));
+        rows[homeSearchKbIdx].scrollIntoView({ block: "nearest" });
+      } else if (ev.key === "ArrowUp") {
+        ev.preventDefault();
+        homeSearchKbIdx = (homeSearchKbIdx - 1 + rows.length) % rows.length;
+        rows.forEach((el, i) => el.classList.toggle("kb-active", i === homeSearchKbIdx));
+        rows[homeSearchKbIdx].scrollIntoView({ block: "nearest" });
+      } else if (ev.key === "Enter") {
+        ev.preventDefault();
+        const pick = rows[homeSearchKbIdx >= 0 ? homeSearchKbIdx : 0];
+        if (pick) pick.click();
+      }
     }
 
     document.addEventListener("click", e => {
