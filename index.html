@@ -12368,10 +12368,134 @@
       }
     }
 
+
+    // ==================== BROWSER BACK / FORWARD & MOUSE SIDE-BUTTON HISTORY ROUTING ====================
+    let isApplyingBrowserHash = false;
+    let lastAppliedHashKey = "";
+
+    function computeCurrentHash() {
+      if (viewMode === "map") return `#map/${mapSublayer || "world"}`;
+      if (viewMode === "graph") return "#graph";
+      if (viewMode === "damage") {
+        const sub = (typeof ledgerSubMode !== "undefined" && ledgerSubMode) ? ledgerSubMode : "damage";
+        return `#${sub}`;
+      }
+      if (!currentNoteId || currentNoteId === "traum-home") return "#home";
+      return `#note/${encodeURIComponent(currentNoteId)}`;
+    }
+
+    function syncUrlHash(replace = false) {
+      if (isApplyingBrowserHash) return;
+      const target = computeCurrentHash();
+      if (window.location.hash === target) {
+        lastAppliedHashKey = target;
+        return;
+      }
+      lastAppliedHashKey = target;
+      try {
+        if (replace) {
+          history.replaceState({ hash: target }, "", target);
+        } else {
+          history.pushState({ hash: target }, "", target);
+        }
+      } catch (e) {
+        window.location.hash = target;
+      }
+    }
+
+    function applyCurrentUrlHash() {
+      const rawHash = window.location.hash || "#home";
+      if (rawHash === lastAppliedHashKey && !isApplyingBrowserHash) {
+        // Still allow popstate restore if state actually differs from current view
+        if (rawHash === computeCurrentHash()) return;
+      }
+      lastAppliedHashKey = rawHash;
+      isApplyingBrowserHash = true;
+      try {
+        if (typeof closeAllTopDropdowns === "function") closeAllTopDropdowns();
+        if (typeof hideHoverPreviewPopup === "function") hideHoverPreviewPopup();
+
+        if (rawHash === "#graph") {
+          setViewMode("graph");
+        } else if (rawHash === "#damage" || rawHash === "#dice" || rawHash === "#rolls") {
+          if (typeof ledgerSubMode !== "undefined") ledgerSubMode = rawHash.slice(1);
+          setViewMode("damage");
+        } else if (rawHash.startsWith("#map")) {
+          const parts = rawHash.split("/");
+          const lyr = parts[1] || "world";
+          if (viewMode !== "map") setViewMode("map");
+          if (typeof switchMapLayer === "function" && lyr !== mapSublayer) {
+            switchMapLayer(lyr);
+          }
+        } else if (rawHash.startsWith("#note/")) {
+          const nid = decodeURIComponent(rawHash.slice(6));
+          selectNote(nid);
+        } else {
+          selectNote("traum-home");
+        }
+      } finally {
+        isApplyingBrowserHash = false;
+      }
+    }
+
+    // Wrap selectNote, setViewMode, switchMapLayer, and renderDamageTracker cleanly so every navigation pushes to browser history!
+    (function wireBrowserHistoryHooks() {
+      const _origSelectNote = selectNote;
+      selectNote = function(noteId) {
+        const prevId = currentNoteId;
+        const prevMode = viewMode;
+        _origSelectNote(noteId);
+        if (!isApplyingBrowserHash && (currentNoteId !== prevId || prevMode !== viewMode)) {
+          syncUrlHash(false);
+        }
+      };
+
+      const _origSetViewMode = setViewMode;
+      setViewMode = function(mode) {
+        const prevMode = viewMode;
+        _origSetViewMode(mode);
+        if (!isApplyingBrowserHash && mode !== prevMode) {
+          syncUrlHash(false);
+        }
+      };
+
+      if (typeof switchMapLayer === "function") {
+        const _origSwitchLayer = switchMapLayer;
+        switchMapLayer = function(layer, skipReset) {
+          const prevLayer = mapSublayer;
+          _origSwitchLayer(layer, skipReset);
+          if (!isApplyingBrowserHash && viewMode === "map" && mapSublayer !== prevLayer) {
+            syncUrlHash(false);
+          }
+        };
+      }
+
+      if (typeof renderDamageTracker === "function") {
+        const _origRenderDmg = renderDamageTracker;
+        renderDamageTracker = function() {
+          _origRenderDmg();
+          if (!isApplyingBrowserHash && viewMode === "damage") {
+            syncUrlHash(false);
+          }
+        };
+      }
+
+      window.addEventListener("popstate", applyCurrentUrlHash);
+      window.addEventListener("hashchange", applyCurrentUrlHash);
+    })();
+
     window.addEventListener("DOMContentLoaded", () => {
       loadVault();
       renderTagBar();
-      selectNote("traum-home");
+      if (window.location.hash && window.location.hash !== "#home") {
+        applyCurrentUrlHash();
+        syncUrlHash(true);
+      } else {
+        isApplyingBrowserHash = true;
+        selectNote("traum-home");
+        isApplyingBrowserHash = false;
+        syncUrlHash(true);
+      }
     });
   </script>
 </body>
