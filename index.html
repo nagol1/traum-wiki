@@ -3374,7 +3374,7 @@
     .nav-left-cluster {
       display: flex !important;
       align-items: center !important;
-      gap: 14px !important;
+      gap: 10px !important;
       flex-wrap: nowrap !important;
       min-width: 0;
       flex: 1 1 auto;
@@ -3428,27 +3428,27 @@
     .wiki-nav-buttons {
       display: flex !important;
       align-items: center !important;
-      gap: 2px !important;
+      gap: 0px !important;
       flex-wrap: nowrap !important;
       overflow: visible !important;
     }
 
     .nav-dd-btn {
       height: 54px !important;
-      padding: 0 8px !important;
+      padding: 0 5.5px !important;
       background: transparent !important;
       border: none !important;
       border-bottom: 2px solid transparent !important;
       border-radius: 0 !important;
       color: #B4BEC9 !important;
       font-family: var(--font-sans) !important;
-      font-size: 0.72rem !important;
+      font-size: 0.67rem !important;
       font-weight: 600 !important;
-      letter-spacing: 0.08em !important;
+      letter-spacing: 0.05em !important;
       text-transform: uppercase !important;
       display: inline-flex !important;
       align-items: center !important;
-      gap: 4px !important;
+      gap: 3px !important;
       white-space: nowrap !important;
       cursor: pointer;
       transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease !important;
@@ -3472,9 +3472,9 @@
     }
 
     #top-quick-search {
-      width: 130px !important;
+      width: 128px !important;
       height: 32px !important;
-      padding: 0 12px !important;
+      padding: 0 10px !important;
       background: rgba(27, 34, 43, 0.85) !important;
       border: 1px solid rgba(255, 255, 255, 0.12) !important;
       border-radius: 6px !important;
@@ -5135,180 +5135,329 @@
       background: rgba(229, 197, 123, 0.12);
     }
 
+    /* === EDITORIAL WANTED BOARD (THE TEN BOUNTIES) === */
     .bounty-pane {
       display: none;
       flex: 1;
       overflow-y: auto;
-      padding: 28px 34px 72px;
-      background: radial-gradient(ellipse at top, #1b1718 0%, #11151b 60%);
+      padding: 40px 42px 84px;
+      background:
+        radial-gradient(ellipse at top, rgba(36, 28, 22, 0.55) 0%, rgba(16, 18, 22, 0.98) 62%),
+        #101216;
     }
     .bounty-pane.visible {
       display: block;
     }
     .bounty-shell {
-      max-width: 1260px;
+      max-width: 1180px;
       margin: 0 auto;
+    }
+    .bounty-masthead {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(212, 180, 118, 0.24);
+    }
+    .bounty-kicker {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #B99B62;
+      margin-bottom: 8px;
+    }
+    .bounty-heading {
+      font-family: var(--font-display, Georgia, serif);
+      font-size: clamp(1.85rem, 3vw, 2.55rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F3ECE0;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .bounty-lede {
+      font-family: var(--font-serif, Georgia, serif);
+      font-style: italic;
+      font-size: 0.94rem;
+      color: #9FA8B3;
+      margin-top: 8px;
+      max-width: 600px;
+      line-height: 1.5;
+    }
+    .bounty-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 0 22px;
+    }
+    .bounty-filter-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .bounty-tab-link {
+      background: none;
+      border: none;
+      border-bottom: 1.5px solid transparent;
+      padding: 4px 0 6px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #8E97A3;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+    .bounty-tab-link:hover {
+      color: #E8DEC8;
+    }
+    .bounty-tab-link.active {
+      color: #E2C587;
+      border-bottom-color: #C9A65E;
+    }
+    .bounty-tab-count {
+      font-weight: 400;
+      opacity: 0.65;
+      margin-left: 3px;
+    }
+    .bounty-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bounty-search-field,
+    .bounty-select-field {
+      background: rgba(12, 14, 18, 0.72);
+      border: 1px solid rgba(212, 180, 118, 0.22);
+      border-radius: 4px;
+      color: #E6DFD1;
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      outline: none;
+      transition: border-color 0.14s ease;
+    }
+    .bounty-search-field:focus,
+    .bounty-select-field:focus {
+      border-color: rgba(212, 180, 118, 0.65);
     }
     .bounty-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 18px;
-      margin-top: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 22px;
+      margin-top: 6px;
     }
     .bounty-poster {
       position: relative;
-      background: linear-gradient(165deg, rgba(32, 27, 24, 0.96) 0%, rgba(19, 22, 30, 0.98) 100%);
-      border: 1px solid rgba(229, 197, 123, 0.34);
-      border-top: 3px solid #E5C57B;
-      border-radius: 12px;
-      padding: 16px 18px 15px;
+      background: linear-gradient(175deg, #1b1815 0%, #14151a 100%);
+      border: 1px solid rgba(205, 174, 116, 0.26);
+      outline: 1px solid rgba(205, 174, 116, 0.09);
+      outline-offset: -7px;
+      border-radius: 4px;
+      padding: 24px 22px 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      gap: 13px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
       overflow: hidden;
     }
+    .bounty-poster::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #E7CE97, #7B6032);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    }
     .bounty-poster:hover {
+      border-color: rgba(212, 180, 118, 0.56);
       transform: translateY(-2px);
-      border-color: rgba(229, 197, 123, 0.72);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.62);
     }
     .bounty-poster.status-slain {
-      opacity: 0.82;
-      border-top-color: #991B1B;
-      border-color: rgba(185, 28, 28, 0.42);
+      background: linear-gradient(175deg, #181415 0%, #121216 100%);
+      border-color: rgba(153, 64, 64, 0.34);
     }
-    .bounty-poster.status-active {
-      border-top-color: #EF4444;
-    }
-    .bounty-poster.status-ally {
-      border-top-color: #22C55E;
+    .bounty-poster.status-slain .bounty-name {
+      color: #B8AEAA;
+      text-decoration: line-through;
+      text-decoration-color: rgba(168, 56, 56, 0.72);
+      text-decoration-thickness: 1.5px;
     }
     .bounty-slain-stamp {
       position: absolute;
-      top: 18px;
-      right: -28px;
-      transform: rotate(28deg);
-      background: rgba(153, 27, 27, 0.92);
-      border: 2px solid #FCA5A5;
-      color: #FEE2E2;
-      font-size: 0.68rem;
-      font-weight: 900;
-      letter-spacing: 0.18em;
-      padding: 4px 34px;
+      top: 58px;
+      right: 18px;
+      transform: rotate(-8deg);
+      border: 1.5px solid rgba(178, 62, 62, 0.78);
+      outline: 1px solid rgba(178, 62, 62, 0.32);
+      outline-offset: 2px;
+      color: rgba(214, 94, 94, 0.88);
+      background: rgba(26, 12, 14, 0.72);
+      font-family: var(--font-display, Georgia, serif);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      padding: 3px 9px;
       text-transform: uppercase;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
       pointer-events: none;
     }
     .bounty-top-row {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed rgba(229, 197, 123, 0.24);
+      gap: 10px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(205, 174, 116, 0.18);
     }
     .bounty-num-tag {
-      font-family: Georgia, serif;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
+      font-family: var(--font-display, Georgia, serif);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #F4DC9F;
-      background: rgba(229, 197, 123, 0.14);
-      border: 1px solid rgba(229, 197, 123, 0.4);
-      padding: 2px 8px;
-      border-radius: 5px;
+      color: #B99B62;
     }
-    .bounty-terms-pill {
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.09em;
+    .bounty-terms-label {
+      font-family: var(--font-sans);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(239, 68, 68, 0.5);
-      background: rgba(239, 68, 68, 0.15);
-      color: #FCA5A5;
+      color: #C7726C;
     }
-    .bounty-terms-pill.ally {
-      border-color: rgba(34, 197, 94, 0.45);
-      background: rgba(34, 197, 94, 0.14);
-      color: #86EFAC;
-    }
-    .bounty-terms-pill.lead {
-      border-color: rgba(245, 158, 11, 0.45);
-      background: rgba(245, 158, 11, 0.14);
-      color: #FCD34D;
+    .bounty-terms-label.neutral {
+      color: #B3A58A;
     }
     .bounty-head-flex {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
     .bounty-portrait {
-      width: 54px;
-      height: 54px;
-      border-radius: 9px;
+      width: 52px;
+      height: 52px;
+      border-radius: 3px;
       object-fit: cover;
-      border: 1.5px solid rgba(229, 197, 123, 0.5);
-      background: #0d1017;
+      border: 1px solid rgba(205, 174, 116, 0.42);
+      filter: sepia(0.14) contrast(1.04);
+      background: #0d0f14;
       flex-shrink: 0;
     }
-    .bounty-portrait-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 9px;
+    .bounty-monogram {
+      width: 52px;
+      height: 52px;
+      border-radius: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.45rem;
-      background: rgba(229, 197, 123, 0.1);
-      border: 1.5px solid rgba(229, 197, 123, 0.35);
+      font-family: var(--font-display, Georgia, serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #C8AD76;
+      background: rgba(205, 174, 116, 0.05);
+      border: 1px solid rgba(205, 174, 116, 0.28);
       flex-shrink: 0;
     }
     .bounty-name {
       font-family: var(--font-display, Georgia, serif);
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: #F7F2E7;
-      line-height: 1.2;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #F4EEE2;
+      letter-spacing: 0.02em;
+      line-height: 1.18;
     }
     .bounty-role {
-      font-size: 0.78rem;
-      color: #E5C57B;
-      margin-top: 2px;
+      font-family: var(--font-serif, Georgia, serif);
+      font-style: italic;
+      font-size: 0.82rem;
+      color: #BFA87A;
+      margin-top: 3px;
+    }
+    .bounty-ledger-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      padding: 8px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .bounty-meta-cell span {
+      display: block;
+      font-size: 0.6rem;
       font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #7D8590;
+      margin-bottom: 2px;
     }
-    .bounty-loc-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.72rem;
-      color: #9FB0C0;
+    .bounty-meta-cell strong {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #D7D2C8;
     }
-    .bounty-loc-chip {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 2px 8px;
-      border-radius: 6px;
-      color: #CBD5E1;
-    }
+    .bounty-status-text.s-active { color: #D97A73; }
+    .bounty-status-text.s-at-large { color: #C6B797; }
+    .bounty-status-text.s-ally { color: #84B892; }
+    .bounty-status-text.s-slain { color: #A65C5C; }
+    .bounty-status-text.s-captured { color: #C9A65E; }
     .bounty-intel {
-      font-size: 0.8rem;
-      line-height: 1.5;
-      color: #D2DCE6;
+      font-size: 0.81rem;
+      line-height: 1.56;
+      color: #C4C9D0;
       flex: 1;
     }
     .bounty-card-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(205, 174, 116, 0.14);
+    }
+    .bounty-link-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .bounty-text-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #DFC384;
+      cursor: pointer;
+      transition: color 0.14s ease;
+    }
+    .bounty-text-link:hover {
+      color: #FFF4D6;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .bounty-text-link.muted {
+      color: #96A0AC;
+      font-weight: 500;
+    }
+    .bounty-text-link.muted:hover {
+      color: #E6DFD1;
     }
 
   </style>
@@ -6025,7 +6174,7 @@
   <script src="spells.js"></script>
   <script src="wiki-data.js"></script>
   <script>
-    const STORAGE_KEY = "traum_player_wiki_v28";
+    const STORAGE_KEY = "traum_player_wiki_v29";
     const PREV_STORAGE_KEY = "traum_player_wiki_v1";
     const CUSTOM_IMAGES_KEY = "traum_custom_images_v1";
     const CUSTOM_MAP_PINS_KEY = "traum_custom_map_pins_v2";
@@ -11600,7 +11749,7 @@
               <button class="btn-hero-secondary" onclick="setViewMode('map'); switchMapLayer('spire');">The Spire Map</button>
               <button class="btn-hero-secondary" onclick="setViewMode('graph')">Constellation Graph</button>
               <button class="btn-hero-secondary" onclick="ledgerSubMode='damage'; setViewMode('damage')">⚔️ Damage Leaderboard</button>
-              <button class="btn-hero-secondary" onclick="setViewMode('bounties')">🎯 Bounty Board</button>
+              <button class="btn-hero-secondary" onclick="setViewMode('bounties')">The Ten Bounties</button>
               
             </div>
 
@@ -13424,104 +13573,95 @@
     }
 
 
-    // ==================== INTERACTIVE WANTED POSTER & BOUNTY BOARD ====================
-    const BOUNTY_STORAGE_KEY = "traum_bounty_board_v1";
+    // ==================== THE TEN BOUNTIES (EDITORIAL WANTED BOARD) ====================
+    const BOUNTY_STORAGE_KEY = "traum_bounty_board_v2";
     const DEFAULT_BOUNTY_POSTERS = [
       {
-        id: "bounty-1", number: "#1", name: "Shirack",
-        title: "Captain of The Abraca'telle (Khamsin Magic Guild)",
-        terms: "I NEED HIM DEAD", status: "active",
+        id: "bounty-1", number: "I", monogram: "SH", name: "Shirack",
+        title: "Captain of The Abraca'telle",
+        terms: "I Need Him Dead", status: "active",
         location: "Khamsin", continent: "The Nightmare Desert",
-        noteId: "shirack", mapTarget: "khamsin", icon: "🔥",
-        intel: "Pin-marked in the cult basement (Session 03) and endorsed by Elenia Smite (Session 14). Bitter nemesis of Malcolm Hex; entered in The Menagerie solo brackets; his trapped Mage Guild office was raided by Celest in Session 21."
+        noteId: "shirack", mapTarget: "khamsin",
+        intel: "Knife-pinned in the cult basement (Session 03) and marked for death by Elenia Smite (Session 14). Bitter rival of Malcolm Hex; entered in The Menagerie solo brackets; his trapped Mage Guild office was raided in Session 21."
       },
       {
-        id: "bounty-2", number: "#2", name: "Guy D. Ude",
+        id: "bounty-2", number: "II", monogram: "GU", name: "Guy D. Ude",
         title: "The Pirate King",
-        terms: "WANTED", status: "active",
+        terms: "Wanted", status: "active",
         location: "Castellum", continent: "Arcoiris",
-        noteId: "guy-d-ude", mapTarget: "castellum", icon: "🏴‍☠️",
-        intel: "Reigning Pirate King of the fortress-port of Castellum. Pitched by Captain Kai Enjin as Celest's alternate bounty lead in Session 14—currently defending his crown against a rival 'banana pirate' usurper."
+        noteId: "guy-d-ude", mapTarget: "castellum",
+        intel: "Reigning Pirate King of the fortress-port of Castellum. Offered by Captain Kai Enjin as Celest's alternate lead in Session 14—currently defending his throne against a rival 'banana pirate' usurper."
       },
       {
-        id: "bounty-3", number: "#3", name: "Gil Kenshi",
-        title: "Master Martial Artist & Main Knight of Haakon",
-        terms: "WANTED", status: "at-large",
+        id: "bounty-3", number: "III", monogram: "GK", name: "Gil Kenshi",
+        title: "Master Martial Artist & Main Knight",
+        terms: "Wanted", status: "at-large",
         location: "Haakon", continent: "The Nightmare Desert",
-        noteId: "gil-kenshi", mapTarget: "haakon", icon: "⚔️",
-        intel: "Renowned master martial artist and chief knight stationed in the Sun King's desert kingdom of Haakon. Revealed among Kai Enjin's ten bounty posters in Session 07."
+        noteId: "gil-kenshi", mapTarget: "haakon",
+        intel: "Renowned master martial artist and chief knight stationed in the Sun King's desert kingdom of Haakon. Revealed among the ten warrants on Kai Enjin's desk in Session 07."
       },
       {
-        id: "bounty-4", number: "#4", name: "Jin Grey",
+        id: "bounty-4", number: "IV", monogram: "JG", name: "Jin Grey",
         title: "Grand Martial Artist",
-        terms: "WANTED", status: "at-large",
+        terms: "Wanted", status: "at-large",
         location: "Fields of Glass", continent: "Arcoiris",
-        noteId: "jin-grey", mapTarget: "fields-of-glass", icon: "🥋",
-        intel: "Famed martial master operating in the fused-glass wastes of Arcoiris. Revealed among Kai Enjin's ten bounty posters in Session 07."
+        noteId: "jin-grey", mapTarget: "fields-of-glass",
+        intel: "Famed martial master residing in the fused-glass plains of Arcoiris. Revealed among the ten warrants on Kai Enjin's desk in Session 07."
       },
       {
-        id: "bounty-5", number: "#5", name: "Kai Enjin",
-        title: "Captain of The Mavericks (The Spire)",
-        terms: "DEAD OR ALIVE", status: "ally",
+        id: "bounty-5", number: "V", monogram: "KE", name: "Kai Enjin",
+        title: "Captain of The Mavericks",
+        terms: "Dead or Alive", status: "ally",
         location: "Caldera (Underkeep)", continent: "Arcoiris",
-        noteId: "kai-enjin", mapTarget: "caldera", icon: "👁️",
+        noteId: "kai-enjin", mapTarget: "caldera",
         intel: "Leader of The Spire & The Mavericks in Caldera's Underkeep and a Dominion user. Found knife-pinned in the cult murder basement (Session 03); currently Celest's ally and mission handler."
       },
       {
-        id: "bounty-6", number: "#6", name: "Cassandra Nova",
-        title: "Vice Captain of The Mavericks (The Spire)",
-        terms: "DEAD OR ALIVE", status: "ally",
+        id: "bounty-6", number: "VI", monogram: "CN", name: "Cassandra Nova",
+        title: "Vice Captain of The Mavericks",
+        terms: "Dead or Alive", status: "ally",
         location: "Caldera (Underkeep)", continent: "Arcoiris",
-        noteId: "cassandra-nova", mapTarget: "caldera", icon: "🪓",
+        noteId: "cassandra-nova", mapTarget: "caldera",
         intel: "Second-in-command of The Mavericks and a Resonance user bound to her massive axe. Found knife-pinned alongside Kai Enjin in Session 03; currently Celest's ally."
       },
       {
-        id: "bounty-7", number: "#7", name: "Solomon Veshka",
+        id: "bounty-7", number: "VII", monogram: "SV", name: "Solomon Veshka",
         title: "Overcity Banker & Sanctum User",
-        terms: "DEAD OR ALIVE", status: "slain",
+        terms: "Dead or Alive", status: "slain",
         location: "Caldera (Over City)", continent: "Arcoiris",
-        noteId: "solomon-veshka-maelis", mapTarget: "caldera", icon: "🩸",
-        intel: "Vampire commerce magnate who trapped Kaida Silver beneath his estate inside an inverted mirror Sanctum. Defeated and reduced to ash by Celest and a freed Kaida Silver in Session 13."
+        noteId: "solomon-veshka-maelis", mapTarget: "caldera",
+        intel: "Vampire commerce magnate who held Kaida Silver beneath his estate inside an inverted mirror Sanctum. Defeated and reduced to ash by Celest and a freed Kaida Silver in Session 13."
       },
       {
-        id: "bounty-8", number: "#8", name: "Elenia Smite",
-        title: "Keeper of The Afterlife & The Rebirth",
-        terms: "WANTED: DEAD", status: "ally",
+        id: "bounty-8", number: "VIII", monogram: "ES", name: "Elenia Smite",
+        title: "Keeper of The Afterlife",
+        terms: "Wanted: Dead", status: "ally",
         location: "Caldera (Underkeep)", continent: "Arcoiris",
-        noteId: "elenia-smite", mapTarget: "caldera", icon: "💎",
+        noteId: "elenia-smite", mapTarget: "caldera",
         intel: "Elusive Undercity benefactor and Dominion user running The Afterlife nightclub and Rebirth black-market auctions. Hired Celest after the auction raid and strongly backs their hunt for Shirack."
       },
       {
-        id: "bounty-9", number: "#9", name: "Bjorn the Throat Crusher",
-        title: "Notorious Fairy Bruiser ('Thumb Man')",
-        terms: "WANTED", status: "at-large",
+        id: "bounty-9", number: "IX", monogram: "BT", name: "Bjorn the Throat Crusher",
+        title: "Notorious Fairy Bruiser",
+        terms: "Wanted", status: "at-large",
         location: "Thrilladrome", continent: "The Nightmare Desert",
-        noteId: "bjorn-the-throat-crusher", mapTarget: "thrilladrome", icon: "👊",
+        noteId: "bjorn-the-throat-crusher", mapTarget: "thrilladrome",
         intel: "Thumb-faced fey pit-fighter based in the desert bloodsport amphitheater of the Thrilladrome. Revealed on Kai Enjin's desk in Session 07."
       },
       {
-        id: "bounty-10", number: "#10", name: "Jak Maduong'",
+        id: "bounty-10", number: "X", monogram: "JM", name: "Jak Maduong'",
         title: "Fairy Alliance Intermediary",
-        terms: "WANTED", status: "at-large",
+        terms: "Wanted", status: "at-large",
         location: "Schalamor", continent: "Schalamor",
-        noteId: "jak-maduong", mapTarget: "loc-schalamor", icon: "🌿",
-        intel: "Human-fey go-between and notable figure tied to the Fairy Alliance in Schalamor. Revealed among Kai Enjin's ten bounty posters in Session 07."
-      },
-      {
-        id: "bounty-mg-hex", number: "GUILD", name: "Malcolm Hex",
-        title: "Khamsin Mage Guild Wanted Fugitive",
-        terms: "STEEP GUILD BOUNTY", status: "active",
-        location: "Khamsin", continent: "The Nightmare Desert",
-        noteId: "malcolm-hex", mapTarget: "khamsin", icon: "🏜️",
-        intel: "The Abraca'telle maintains a steep bounty on Malcolm Hex's head over a stolen guild relic (Session 17)—a theft Guildmaster Hon-Wei openly applauded."
+        noteId: "jak-maduong", mapTarget: "loc-schalamor",
+        intel: "Human-fey go-between and notable figure tied to the Fairy Alliance in Schalamor. Revealed among the ten warrants on Kai Enjin's desk in Session 07."
       }
     ];
 
-    let bountyBoardOverrides = { statusById: {}, customPosters: [], deletedIds: [] };
+    let bountyBoardOverrides = { statusById: {} };
     let bountyFilterStatus = "ALL";
     let bountyFilterContinent = "ALL";
     let bountySearchQuery = "";
-    let bountyShowAddForm = false;
 
     function loadBountyBoardState() {
       try {
@@ -13529,11 +13669,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === "object") {
-            bountyBoardOverrides = {
-              statusById: parsed.statusById || {},
-              customPosters: Array.isArray(parsed.customPosters) ? parsed.customPosters : [],
-              deletedIds: Array.isArray(parsed.deletedIds) ? parsed.deletedIds : []
-            };
+            bountyBoardOverrides = { statusById: parsed.statusById || {} };
           }
         }
       } catch (e) {}
@@ -13545,62 +13681,25 @@
     }
 
     function getAllBountyPosters() {
-      const del = new Set(bountyBoardOverrides.deletedIds || []);
-      const base = DEFAULT_BOUNTY_POSTERS
-        .filter(p => !del.has(p.id))
-        .map(p => Object.assign({}, p, {
-          status: (bountyBoardOverrides.statusById && bountyBoardOverrides.statusById[p.id]) || p.status
-        }));
-      const custom = (bountyBoardOverrides.customPosters || [])
-        .filter(p => !del.has(p.id))
-        .map(p => Object.assign({}, p, {
-          status: (bountyBoardOverrides.statusById && bountyBoardOverrides.statusById[p.id]) || p.status,
-          isCustom: true
-        }));
-      return base.concat(custom);
+      return DEFAULT_BOUNTY_POSTERS.map(p => Object.assign({}, p, {
+        status: (bountyBoardOverrides.statusById && bountyBoardOverrides.statusById[p.id]) || p.status
+      }));
     }
 
     function setBountyPosterStatus(posterId, newStatus) {
       bountyBoardOverrides.statusById[posterId] = newStatus;
       saveBountyBoardState();
       renderBountyBoard();
-      showToast(`Updated bounty status to ${newStatus.toUpperCase()}`);
-    }
-
-    function submitNewBountyPoster() {
-      const name = (document.getElementById("bounty-add-name")?.value || "").trim();
-      const title = (document.getElementById("bounty-add-title")?.value || "").trim() || "Wanted Target";
-      const terms = (document.getElementById("bounty-add-terms")?.value || "").trim() || "DEAD OR ALIVE";
-      const location = (document.getElementById("bounty-add-loc")?.value || "").trim() || "Unknown";
-      const continent = document.getElementById("bounty-add-cont")?.value || "The Nightmare Desert";
-      const status = document.getElementById("bounty-add-status")?.value || "active";
-      const intel = (document.getElementById("bounty-add-intel")?.value || "").trim() || "Posted to Celest's bounty board.";
-      if (!name) {
-        showToast("Enter a target name for the bounty poster.");
-        return;
-      }
-      const nextNum = "#" + (getAllBountyPosters().length + 1);
-      bountyBoardOverrides.customPosters.push({
-        id: "bounty-custom-" + Date.now(),
-        number: nextNum,
-        name, title, terms: terms.toUpperCase(), status, location, continent,
-        noteId: "", mapTarget: "", icon: "🎯", intel
-      });
-      saveBountyBoardState();
-      bountyShowAddForm = false;
-      showToast(`Posted new bounty: ${name}!`);
-      renderBountyBoard();
-    }
-
-    function deleteCustomBountyPoster(posterId) {
-      bountyBoardOverrides.customPosters = (bountyBoardOverrides.customPosters || []).filter(p => p.id !== posterId);
-      saveBountyBoardState();
-      renderBountyBoard();
+      showToast(`Updated warrant status to ${newStatus}`);
     }
 
     function renderBountyBoard() {
       const root = document.getElementById("bounty-board-root");
       if (!root) return;
+      const activeEl = document.activeElement;
+      const wasSearchFocused = !!(activeEl && activeEl.classList && activeEl.classList.contains("bounty-search-field"));
+      const selStart = wasSearchFocused ? activeEl.selectionStart : null;
+      const selEnd = wasSearchFocused ? activeEl.selectionEnd : null;
       const all = getAllBountyPosters();
       const activeCnt = all.filter(p => p.status === "active").length;
       const atLargeCnt = all.filter(p => p.status === "at-large").length;
@@ -13625,150 +13724,109 @@
         return true;
       });
 
-      const statusLabels = {
-        active: "🔴 Active Hunt",
-        "at-large": "⚪ At Large",
-        ally: "🟢 Spire Ally",
-        captured: "⛓️ Captured",
-        slain: "💀 Slain"
+      const statusText = {
+        active: "Active Hunt",
+        "at-large": "At Large",
+        ally: "Spire Ally",
+        captured: "Captured",
+        slain: "Slain (S13)"
       };
-
-      const addFormHtml = bountyShowAddForm ? `
-        <div class="dmg-card" style="border-color:rgba(229,197,123,0.5); margin-bottom:16px;">
-          <div class="dmg-card-title"><span>📌 Post New Wanted Poster</span><button class="btn-sm" onclick="bountyShowAddForm=false; renderBountyBoard();">✕ Cancel</button></div>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; margin-top:8px;">
-            <input id="bounty-add-name" class="meta-input" placeholder="Target Name *" />
-            <input id="bounty-add-title" class="meta-input" placeholder="Epithet / Role" />
-            <input id="bounty-add-terms" class="meta-input" placeholder="Terms (e.g. DEAD OR ALIVE)" value="DEAD OR ALIVE" />
-            <input id="bounty-add-loc" class="meta-input" placeholder="City / Location" />
-            <select id="bounty-add-cont" class="meta-input">
-              <option value="The Nightmare Desert">The Nightmare Desert</option>
-              <option value="Arcoiris">Arcoiris</option>
-              <option value="Schalamor">Schalamor</option>
-              <option value="Mueco">Mueco</option>
-              <option value="Atune Pelu">Atune Pelu</option>
-              <option value="Orote">Orote</option>
-              <option value="God Grave">God Grave</option>
-            </select>
-            <select id="bounty-add-status" class="meta-input">
-              <option value="active">🔴 Active Hunt</option>
-              <option value="at-large">⚪ At Large</option>
-              <option value="ally">🟢 Spire Ally</option>
-              <option value="captured">⛓️ Captured</option>
-              <option value="slain">💀 Slain</option>
-            </select>
-          </div>
-          <textarea id="bounty-add-intel" class="meta-input" rows="2" style="width:100%; margin-top:8px;" placeholder="Known intel, crimes, reward, or campaign notes..."></textarea>
-          <div style="display:flex; justify-content:flex-end; margin-top:8px;">
-            <button class="btn-sm gold-cta" onclick="submitNewBountyPoster()">📌 Pin to Bounty Board</button>
-          </div>
-        </div>
-      ` : "";
 
       const cardsHtml = filtered.length ? filtered.map(p => {
         const noteObj = p.noteId ? notes.find(n => n.id === p.noteId) : null;
         const portraitSrc = noteObj ? getNotePortraitSrc(noteObj) : "";
-        const termsCls = p.status === "ally" ? "ally" : (p.status === "at-large" ? "lead" : "");
+        const termsCls = (p.terms.toLowerCase().includes("dead")) ? "" : "neutral";
         return `
-          <div class="bounty-poster status-${escapeHtml(p.status)}">
-            ${p.status === "slain" ? `<div class="bounty-slain-stamp">SLAIN</div>` : ""}
-            ${p.status === "captured" ? `<div class="bounty-slain-stamp" style="background:rgba(180,83,9,0.92); border-color:#FCD34D;">CAPTURED</div>` : ""}
+          <article class="bounty-poster status-${escapeHtml(p.status)}">
+            ${p.status === "slain" ? `<div class="bounty-slain-stamp">Deceased · S13</div>` : ""}
+            ${p.status === "captured" ? `<div class="bounty-slain-stamp" style="border-color:rgba(201,166,94,0.75); color:#DFC384;">Captured</div>` : ""}
             <div class="bounty-top-row">
-              <span class="bounty-num-tag">BOUNTY ${escapeHtml(p.number)}</span>
-              <span class="bounty-terms-pill ${termsCls}">${escapeHtml(p.terms)}</span>
+              <span class="bounty-num-tag">Warrant ${escapeHtml(p.number)}</span>
+              <span class="bounty-terms-label ${termsCls}">${escapeHtml(p.terms)}</span>
             </div>
             <div class="bounty-head-flex">
               ${portraitSrc
                 ? `<img class="bounty-portrait" src="${portraitSrc}" alt="${escapeHtml(p.name)}" />`
-                : `<div class="bounty-portrait-icon">${p.icon || "🎯"}</div>`}
+                : `<div class="bounty-monogram">${escapeHtml(p.monogram)}</div>`}
               <div style="min-width:0; flex:1;">
                 <div class="bounty-name">${escapeHtml(p.name)}</div>
                 <div class="bounty-role">${escapeHtml(p.title)}</div>
               </div>
             </div>
-            <div class="bounty-loc-row">
-              <span class="bounty-loc-chip">📍 ${escapeHtml(p.location)}</span>
-              <span class="bounty-loc-chip">🌍 ${escapeHtml(p.continent)}</span>
-              <span class="bounty-loc-chip">${statusLabels[p.status] || p.status}</span>
+            <div class="bounty-ledger-strip">
+              <div class="bounty-meta-cell">
+                <span>Location</span>
+                <strong>${escapeHtml(p.location)}</strong>
+              </div>
+              <div class="bounty-meta-cell">
+                <span>Continent</span>
+                <strong>${escapeHtml(p.continent)}</strong>
+              </div>
+              <div class="bounty-meta-cell" style="text-align:right;">
+                <span>Status</span>
+                <strong class="bounty-status-text s-${escapeHtml(p.status)}">${escapeHtml(statusText[p.status] || p.status)}</strong>
+              </div>
             </div>
             <div class="bounty-intel">${escapeHtml(p.intel)}</div>
             <div class="bounty-card-actions">
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                ${noteObj ? `<button class="btn-sm gold-cta" onclick="selectNote('${escapeHtml(noteObj.id)}')">📖 Dossier</button>` : ""}
-                ${p.mapTarget ? `<button class="btn-sm" onclick="openNoteOnMap('${escapeHtml(p.mapTarget)}')">🗺️ Locate</button>` : ""}
+              <div class="bounty-link-group">
+                ${noteObj ? `<button class="bounty-text-link" onclick="selectNote('${escapeHtml(noteObj.id)}')">Read Dossier →</button>` : ""}
+                ${p.mapTarget ? `<button class="bounty-text-link muted" onclick="openNoteOnMap('${escapeHtml(p.mapTarget)}')">Locate on Atlas</button>` : ""}
               </div>
-              <div style="display:flex; gap:5px; align-items:center;">
-                ${editable ? `
-                  <select class="meta-input" style="width:auto; padding:3px 7px; font-size:0.7rem;" onchange="setBountyPosterStatus('${escapeHtml(p.id)}', this.value)" title="Update bounty status">
-                    <option value="active" ${p.status === "active" ? "selected" : ""}>🔴 Active</option>
-                    <option value="at-large" ${p.status === "at-large" ? "selected" : ""}>⚪ At Large</option>
-                    <option value="ally" ${p.status === "ally" ? "selected" : ""}>🟢 Ally</option>
-                    <option value="captured" ${p.status === "captured" ? "selected" : ""}>⛓️ Captured</option>
-                    <option value="slain" ${p.status === "slain" ? "selected" : ""}>💀 Slain</option>
-                  </select>
-                ` : ""}
-                ${p.isCustom && editable ? `<button class="btn-sm" onclick="deleteCustomBountyPoster('${escapeHtml(p.id)}')" title="Remove custom poster">🗑</button>` : ""}
-              </div>
+              ${editable ? `
+                <select class="bounty-select-field" style="padding:3px 6px; font-size:0.7rem;" onchange="setBountyPosterStatus('${escapeHtml(p.id)}', this.value)" title="Update warrant status">
+                  <option value="active" ${p.status === "active" ? "selected" : ""}>Active Hunt</option>
+                  <option value="at-large" ${p.status === "at-large" ? "selected" : ""}>At Large</option>
+                  <option value="ally" ${p.status === "ally" ? "selected" : ""}>Spire Ally</option>
+                  <option value="captured" ${p.status === "captured" ? "selected" : ""}>Captured</option>
+                  <option value="slain" ${p.status === "slain" ? "selected" : ""}>Slain</option>
+                </select>
+              ` : ""}
             </div>
-          </div>
+          </article>
         `;
-      }).join("") : `<div style="padding:28px; text-align:center; color:var(--text-muted); grid-column:1/-1;">No wanted posters match the current filter.</div>`;
+      }).join("") : `<div style="padding:32px; text-align:center; color:#8E97A3; font-style:italic; grid-column:1/-1;">No warrants match the current filter.</div>`;
 
       root.innerHTML = `
-        <div class="dmg-header">
+        <header class="bounty-masthead">
           <div>
-            <div class="dmg-eyebrow">🎯 The Spire Wanted Wall • Discovered Sessions 03 &amp; 07</div>
-            <h1 class="dmg-title">Traum Bounty Board</h1>
-            <div class="dmg-sub">The ten knife-pinned bounty posters laid out across Captain Kai Enjin's desk—plus active guild bounties tracked across Traum.</div>
+            <div class="bounty-kicker">The Spire · Underkeep Archive · Caldera</div>
+            <h1 class="bounty-heading">The Ten Bounties</h1>
+            <div class="bounty-lede">Ten warrants knife-pinned in the candle-shop basement and laid across Captain Kai Enjin's desk.</div>
           </div>
-          <div class="dmg-controls">
-            <input class="meta-input" style="width:200px;" placeholder="Filter bounties..." value="${escapeHtml(bountySearchQuery)}" oninput="bountySearchQuery = this.value; renderBountyBoard();" />
-            <select class="meta-input" style="width:auto;" onchange="bountyFilterContinent = this.value; renderBountyBoard();">
+          <button class="bounty-text-link muted" onclick="selectNote('the-10-bounty-targets')" style="padding-bottom:4px;">Open Text Ledger →</button>
+        </header>
+
+        <div class="bounty-toolbar">
+          <div class="bounty-filter-strip">
+            <button class="bounty-tab-link ${bountyFilterStatus === 'ALL' ? 'active' : ''}" onclick="bountyFilterStatus='ALL'; renderBountyBoard();">All <span class="bounty-tab-count">(${all.length})</span></button>
+            <button class="bounty-tab-link ${bountyFilterStatus === 'active' ? 'active' : ''}" onclick="bountyFilterStatus='active'; renderBountyBoard();">Active <span class="bounty-tab-count">(${activeCnt})</span></button>
+            <button class="bounty-tab-link ${bountyFilterStatus === 'at-large' ? 'active' : ''}" onclick="bountyFilterStatus='at-large'; renderBountyBoard();">At Large <span class="bounty-tab-count">(${atLargeCnt})</span></button>
+            <button class="bounty-tab-link ${bountyFilterStatus === 'ally' ? 'active' : ''}" onclick="bountyFilterStatus='ally'; renderBountyBoard();">Spire Allies <span class="bounty-tab-count">(${allyCnt})</span></button>
+            <button class="bounty-tab-link ${bountyFilterStatus === 'cleared' ? 'active' : ''}" onclick="bountyFilterStatus='cleared'; renderBountyBoard();">Slain <span class="bounty-tab-count">(${slainCnt})</span></button>
+          </div>
+          <div class="bounty-controls-right">
+            <input class="bounty-search-field" style="width:185px;" placeholder="Filter warrants..." value="${escapeHtml(bountySearchQuery)}" oninput="bountySearchQuery = this.value; renderBountyBoard();" />
+            <select class="bounty-select-field" onchange="bountyFilterContinent = this.value; renderBountyBoard();">
               <option value="ALL" ${bountyFilterContinent === "ALL" ? "selected" : ""}>All Continents</option>
               <option value="The Nightmare Desert" ${bountyFilterContinent === "The Nightmare Desert" ? "selected" : ""}>The Nightmare Desert</option>
               <option value="Arcoiris" ${bountyFilterContinent === "Arcoiris" ? "selected" : ""}>Arcoiris</option>
               <option value="Schalamor" ${bountyFilterContinent === "Schalamor" ? "selected" : ""}>Schalamor</option>
             </select>
-            <button class="btn-sm" onclick="selectNote('the-10-bounty-targets')">📜 Roster Page</button>
-            ${editable ? `<button class="btn-sm gold-cta" onclick="bountyShowAddForm = !bountyShowAddForm; renderBountyBoard();">+ Post Bounty</button>` : ""}
           </div>
         </div>
-
-        <div class="dmg-kpi-grid">
-          <div class="dmg-kpi-card" style="cursor:pointer;" onclick="bountyFilterStatus='ALL'; renderBountyBoard();">
-            <div class="dmg-kpi-label">🎯 Total Bounties</div>
-            <div class="dmg-kpi-val">${all.length}</div>
-            <div class="dmg-kpi-detail">10 Spire posters + active guild warrants</div>
-          </div>
-          <div class="dmg-kpi-card" style="cursor:pointer;" onclick="bountyFilterStatus='active'; renderBountyBoard();">
-            <div class="dmg-kpi-label">🔴 Active Hunts</div>
-            <div class="dmg-kpi-val" style="color:#FCA5A5;">${activeCnt}</div>
-            <div class="dmg-kpi-detail">Shirack, Guy D. Ude &amp; live warrants</div>
-          </div>
-          <div class="dmg-kpi-card" style="cursor:pointer;" onclick="bountyFilterStatus='cleared'; renderBountyBoard();">
-            <div class="dmg-kpi-label">💀 Slain / Cleared</div>
-            <div class="dmg-kpi-val" style="color:#F87171;">${slainCnt}</div>
-            <div class="dmg-kpi-detail">Solomon Veshka defeated (Session 13)</div>
-          </div>
-          <div class="dmg-kpi-card" style="cursor:pointer;" onclick="bountyFilterStatus='ally'; renderBountyBoard();">
-            <div class="dmg-kpi-label">🟢 Spire Allies Targeted</div>
-            <div class="dmg-kpi-val" style="color:#86EFAC;">${allyCnt}</div>
-            <div class="dmg-kpi-detail">Kai Enjin, Cassandra Nova &amp; Elenia Smite</div>
-          </div>
-        </div>
-
-        <div class="ledger-mode-tabs" style="margin-bottom:14px;">
-          <button class="ledger-mode-btn ${bountyFilterStatus === 'ALL' ? 'active' : ''}" onclick="bountyFilterStatus='ALL'; renderBountyBoard();">All (${all.length})</button>
-          <button class="ledger-mode-btn ${bountyFilterStatus === 'active' ? 'active' : ''}" onclick="bountyFilterStatus='active'; renderBountyBoard();">🔴 Active Hunts (${activeCnt})</button>
-          <button class="ledger-mode-btn ${bountyFilterStatus === 'at-large' ? 'active' : ''}" onclick="bountyFilterStatus='at-large'; renderBountyBoard();">⚪ At Large (${atLargeCnt})</button>
-          <button class="ledger-mode-btn ${bountyFilterStatus === 'ally' ? 'active' : ''}" onclick="bountyFilterStatus='ally'; renderBountyBoard();">🟢 Spire Allies (${allyCnt})</button>
-          <button class="ledger-mode-btn ${bountyFilterStatus === 'cleared' ? 'active' : ''}" onclick="bountyFilterStatus='cleared'; renderBountyBoard();">💀 Slain / Cleared (${slainCnt})</button>
-        </div>
-
-        ${addFormHtml}
 
         <div class="bounty-grid">${cardsHtml}</div>
       `;
+      if (wasSearchFocused) {
+        const nextInput = root.querySelector(".bounty-search-field");
+        if (nextInput) {
+          nextInput.focus();
+          if (selStart !== null && selEnd !== null) {
+            try { nextInput.setSelectionRange(selStart, selEnd); } catch (e) {}
+          }
+        }
+      }
     }
 
     // ==================== BROWSER BACK / FORWARD & MOUSE SIDE-BUTTON HISTORY ROUTING ====================
