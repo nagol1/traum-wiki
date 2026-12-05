@@ -7426,7 +7426,7 @@
       document.getElementById("markdown-editor").value = note.content;
       renderInteractiveBreadcrumbs(note);
 
-      if (viewMode === "graph" || viewMode === "map" || viewMode === "damage") {
+      if (viewMode === "graph" || viewMode === "map" || viewMode === "damage" || viewMode === "bounties") {
         setViewMode("read");
       } else {
         syncBodyViewClass();
@@ -13809,7 +13809,6 @@
             <div class="bounty-intel">${escapeHtml(p.intel)}</div>
             <div class="bounty-card-actions">
               <div class="bounty-link-group">
-                ${noteObj ? `<button class="bounty-text-link" onclick="selectNote('${escapeHtml(noteObj.id)}')">Read Dossier →</button>` : ""}
                 ${p.mapTarget ? `<button class="bounty-text-link muted" onclick="openNoteOnMap('${escapeHtml(p.mapTarget)}')">Locate on Atlas</button>` : ""}
               </div>
               ${editable ? `
