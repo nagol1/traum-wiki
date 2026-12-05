@@ -5186,8 +5186,47 @@
       font-size: 0.94rem;
       color: #9FA8B3;
       margin-top: 8px;
-      max-width: 600px;
-      line-height: 1.5;
+      max-width: 720px;
+      line-height: 1.55;
+    }
+    .bounty-lede-link {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(212, 180, 118, 0.38);
+      color: #D7C192;
+      font: inherit;
+      padding: 0;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+    .bounty-lede-link:hover {
+      color: #F4E7CA;
+      border-bottom-color: rgba(244, 231, 202, 0.7);
+    }
+    .bounty-archive-note {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(212, 180, 118, 0.16);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      font-family: var(--font-serif, Georgia, serif);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: #8E97A3;
+      line-height: 1.55;
+    }
+    .bounty-archive-note strong {
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #B99B62;
+      margin-right: 10px;
     }
     .bounty-toolbar {
       display: flex;
@@ -6174,7 +6213,7 @@
   <script src="spells.js"></script>
   <script src="wiki-data.js"></script>
   <script>
-    const STORAGE_KEY = "traum_player_wiki_v29";
+    const STORAGE_KEY = "traum_player_wiki_v30";
     const PREV_STORAGE_KEY = "traum_player_wiki_v1";
     const CUSTOM_IMAGES_KEY = "traum_custom_images_v1";
     const CUSTOM_MAP_PINS_KEY = "traum_custom_map_pins_v2";
@@ -13790,9 +13829,9 @@
       root.innerHTML = `
         <header class="bounty-masthead">
           <div>
-            <div class="bounty-kicker">The Spire · Underkeep Archive · Caldera</div>
+            <div class="bounty-kicker">The Spire · Recovered Warrants · Incomplete Record</div>
             <h1 class="bounty-heading">The Ten Bounties</h1>
-            <div class="bounty-lede">Ten warrants knife-pinned in the candle-shop basement and laid across Captain Kai Enjin's desk.</div>
+            <div class="bounty-lede">These ten warrants were taken from the <button class="bounty-lede-link" onclick="selectNote('the-pitchfork-cult-joker-tadm-r')">Pitchfork Cult</button>—knife-pinned in the candle-shop basement and laid across Captain Kai Enjin's desk. There may be more out there; it seems like the Pitchfork Cult is hunting some dangerous people.</div>
           </div>
           <button class="bounty-text-link muted" onclick="selectNote('the-10-bounty-targets')" style="padding-bottom:4px;">Open Text Ledger →</button>
         </header>
@@ -13817,6 +13856,11 @@
         </div>
 
         <div class="bounty-grid">${cardsHtml}</div>
+
+        <footer class="bounty-archive-note">
+          <div><strong>Incomplete Record</strong>Only these ten warrants were recovered; additional notices may remain in circulation under the Pitchfork Cult.</div>
+          <button class="bounty-text-link muted" onclick="selectNote('the-pitchfork-cult-joker-tadm-r')">Pitchfork Cult Dossier →</button>
+        </footer>
       `;
       if (wasSearchFocused) {
         const nextInput = root.querySelector(".bounty-search-field");
