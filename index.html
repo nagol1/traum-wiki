@@ -4537,6 +4537,17 @@
       color: #7DD3FC;
       border: 1px solid rgba(56, 189, 248, 0.4);
     }
+    .dmg-badge-nuke {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      background: rgba(168, 85, 247, 0.24);
+      color: #E9D5FF;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+    }
     .dmg-yt-link {
       display: inline-flex;
       align-items: center;
@@ -6213,7 +6224,7 @@
   <script src="spells.js"></script>
   <script src="wiki-data.js"></script>
   <script>
-    const STORAGE_KEY = "traum_player_wiki_v45";
+    const STORAGE_KEY = "traum_player_wiki_v46";
     const PREV_STORAGE_KEY = "traum_player_wiki_v1";
     const CUSTOM_IMAGES_KEY = "traum_custom_images_v1";
     const CUSTOM_MAP_PINS_KEY = "traum_custom_map_pins_v2";
@@ -8290,6 +8301,7 @@
     let dmgFilterSession = "ALL";
     let dmgFilterChar = "ALL";
     let dmgIncludeSiege = false;
+    let dmgIncludeBookmarkNuke = false;
 
     try {
       const savedDmg = localStorage.getItem(CUSTOM_DAMAGE_STORAGE_KEY);
@@ -8389,9 +8401,10 @@
         }
       });
 
-      // Apply siege + session filter for standings
+      // Apply siege, bookmark nuke + session filter for standings
       const pool = allEvs.filter(ev => {
         if (!dmgIncludeSiege && ev.is_siege) return false;
+        if (!dmgIncludeBookmarkNuke && ev.is_bookmark_nuke) return false;
         if (dmgFilterSession !== "ALL" && ev.session_label !== dmgFilterSession) return false;
         return true;
       });
@@ -8480,6 +8493,7 @@
               ${ev.is_crit ? '<span class="dmg-badge-crit">CRIT</span>' : ''}
               ${ev.is_killing_blow ? '<span class="dmg-badge-kill">KILL</span>' : ''}
               ${ev.is_siege ? '<span class="dmg-badge-siege">SHIP SIEGE</span>' : ''}
+              ${ev.is_bookmark_nuke ? '<span class="dmg-badge-nuke">BOOKMARK NUKE</span>' : ''}
             </td>
             <td><strong>${escapeHtml(ev.method || 'Attack')}</strong><div style="font-size:0.74rem; color:var(--text-muted);">vs. ${escapeHtml(ev.target || 'Enemy')}</div></td>
             <td style="font-size:0.77rem; color:var(--text-muted); max-width:340px;">${ev.quote ? `"${escapeHtml(ev.quote)}"` : '—'}</td>
@@ -8496,11 +8510,11 @@
           <div>
             <div class="dmg-eyebrow">⚔️ Celest Combat Ledger • Verified From Session Transcripts</div>
             <h1 class="dmg-title">Damage Leaderboard</h1>
-            <div class="dmg-sub">Tracked across recorded Sessions 5.5–22 (${pool.length} confirmed hits • ${grandTotal.toLocaleString()} total damage dealt). Click any champion to inspect their hits, or click any timestamp to jump straight to the YouTube clip!</div>
+            <div class="dmg-sub">Tracked across recorded Sessions 5.5–27 (${pool.length} confirmed hits • ${grandTotal.toLocaleString()} total damage dealt). Click any champion to inspect their hits, or click any timestamp to jump straight to the YouTube clip!</div>
           </div>
           <div class="dmg-controls">
             <select class="meta-input" style="width:auto;" onchange="dmgFilterSession = this.value; renderDamageTracker();">
-              <option value="ALL" ${dmgFilterSession === 'ALL' ? 'selected' : ''}>All Recorded Sessions (S5.5–S22)</option>
+              <option value="ALL" ${dmgFilterSession === 'ALL' ? 'selected' : ''}>All Recorded Sessions (S5.5–S27)</option>
               ${sessionOrder.map(sl => `<option value="${escapeHtml(sl)}" ${dmgFilterSession === sl ? 'selected' : ''}>${escapeHtml(sl)}</option>`).join("")}
             </select>
             <select class="meta-input" style="width:auto;" onchange="dmgFilterChar = this.value; renderDamageTracker();">
@@ -8509,6 +8523,9 @@
             </select>
             <button class="dmg-siege-toggle ${dmgIncludeSiege ? 'active' : ''}" onclick="dmgIncludeSiege = !dmgIncludeSiege; renderDamageTracker();" title="Toggle The Going Gary's 100d10 Ship Railgun volley (Session 15)">
               🚢 ${dmgIncludeSiege ? 'Ship Siege: ON' : 'Include Ship Siege'}
+            </button>
+            <button class="dmg-siege-toggle ${dmgIncludeBookmarkNuke ? 'active' : ''}" onclick="dmgIncludeBookmarkNuke = !dmgIncludeBookmarkNuke; renderDamageTracker();" title="Toggle Aukan's Session 26 Ripped Titans Bookmark Event Horizon (402 force damage across 6 cultists)">
+              ☢️ ${dmgIncludeBookmarkNuke ? 'Bookmark Nuke: ON' : 'Include Bookmark Nuke'}
             </button>
             ${(IS_DM_DAMAGE_BOARD || (typeof canEditMapNow === 'function' && canEditMapNow())) ? `<button class="btn-sm gold-cta" onclick="openLogDamageModal()">+ Log Damage</button>` : ''}
           </div>
@@ -8539,7 +8556,7 @@
 
         <div class="dmg-card">
           <div class="dmg-card-title">
-            <span>🏆 Celest Damage Standings ${dmgIncludeSiege ? '(Including Ship Railgun)' : '(Personal Combat)'}</span>
+            <span>🏆 Celest Damage Standings ${(dmgIncludeSiege && dmgIncludeBookmarkNuke) ? '(Including Ship Railgun & Bookmark Nuke)' : dmgIncludeSiege ? '(Including Ship Railgun)' : dmgIncludeBookmarkNuke ? '(Including Bookmark Nuke)' : '(Personal Combat)'}</span>
             ${dmgFilterChar !== 'ALL' ? `<button class="btn-sm" onclick="dmgFilterChar='ALL'; renderDamageTracker();">✕ Clear Character Filter (${escapeHtml(dmgFilterChar)})</button>` : `<span style="font-size:0.74rem; font-family:var(--font-sans); color:var(--text-muted); font-weight:500;">Click a bar to filter hits below</span>`}
           </div>
           <div class="dmg-rank-list">

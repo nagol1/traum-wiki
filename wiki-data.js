@@ -10580,6 +10580,7 @@ const TRAUM_DAMAGE_DATA = {
           "is_crit": false,
           "is_killing_blow": true,
           "is_siege": false,
+          "is_bookmark_nuke": true,
           "timestamp": "2:10:00",
           "yt_url": "https://www.youtube.com/watch?v=rNovwhkdWf4&t=7800s",
           "quote": "All six cultists around Aukan took 67 force damage and were shredded into atoms."
