@@ -6224,7 +6224,7 @@
   <script src="spells.js"></script>
   <script src="wiki-data.js?v=47"></script>
   <script>
-    const STORAGE_KEY = "traum_player_wiki_v47";
+    const STORAGE_KEY = "traum_player_wiki_v48";
     const PREV_STORAGE_KEY = "traum_player_wiki_v1";
     const CUSTOM_IMAGES_KEY = "traum_custom_images_v1";
     const CUSTOM_MAP_PINS_KEY = "traum_custom_map_pins_v2";
@@ -10343,6 +10343,7 @@
           const b = document.createElement("button");
           b.className = "ledger-mode-btn";
           b.textContent = "📊 Total Rolls Made";
+          b.setAttribute("data-open-hash", "#rolls");
           b.onclick = () => { ledgerSubMode = "rolls"; renderDamageTracker(); };
           tabsEl.appendChild(b);
         }
@@ -10637,6 +10638,7 @@
           const bt = document.createElement("button");
           bt.className = "ledger-mode-btn";
           bt.textContent = "🛡️ Damage Taken";
+          bt.setAttribute("data-open-hash", "#taken");
           bt.onclick = () => { ledgerSubMode = "taken"; renderDamageTracker(); };
           const firstBtn = tabsEl.querySelector("button");
           if (firstBtn && firstBtn.nextSibling) {
@@ -14009,6 +14011,107 @@
 
       window.addEventListener("popstate", applyCurrentUrlHash);
       window.addEventListener("hashchange", applyCurrentUrlHash);
+    })();
+
+    // Middle-click (and Ctrl/Cmd+click) any wiki link, card, nav button, dropdown item, or search result to open in a new tab!
+    (function wireMiddleClickNewTab() {
+      function resolveNoteHash(noteId) {
+        if (!noteId || noteId === "traum-home") return "#home";
+        return `#note/${encodeURIComponent(noteId)}`;
+      }
+
+      function resolveTargetHashForElement(startEl) {
+        let el = startEl;
+        while (el && el !== document.body && el !== document.documentElement) {
+          if (el.tagName === "A" && el.getAttribute("href")) {
+            return null; // Let the browser handle real <a> links natively
+          }
+          const explicitHash = el.getAttribute && el.getAttribute("data-open-hash");
+          if (explicitHash) return explicitHash;
+
+          const dataNoteId = el.getAttribute && el.getAttribute("data-note-id");
+          if (dataNoteId) return resolveNoteHash(dataNoteId);
+
+          const dataWiki = el.getAttribute && el.getAttribute("data-wikilink");
+          if (dataWiki && typeof findNoteByTarget === "function") {
+            const found = findNoteByTarget(dataWiki);
+            if (found) return resolveNoteHash(found.id);
+          }
+
+          const dataLore = el.getAttribute && el.getAttribute("data-lore-term");
+          if (dataLore && typeof GLOSSARY_MAP !== "undefined") {
+            const gEntry = GLOSSARY_MAP[dataLore];
+            if (gEntry && gEntry.noteId) return resolveNoteHash(gEntry.noteId);
+          }
+
+          const onclickStr = el.getAttribute && el.getAttribute("onclick");
+          if (onclickStr) {
+            const mNote = onclickStr.match(/selectNote\(\s*['"]([^'"]+)['"]\s*\)/);
+            if (mNote) return resolveNoteHash(mNote[1]);
+
+            const mWiki = onclickStr.match(/openWikiLink\(\s*['"]([^'"]+)['"]\s*\)/);
+            if (mWiki && typeof findNoteByTarget === "function") {
+              const found = findNoteByTarget(mWiki[1]);
+              if (found) return resolveNoteHash(found.id);
+            }
+
+            const mLayer = onclickStr.match(/switchMapLayer\(\s*['"]([^'"]+)['"]\s*\)/);
+            if (mLayer) return `#map/${encodeURIComponent(mLayer[1])}`;
+
+            const mLedger = onclickStr.match(/ledgerSubMode\s*=\s*['"]([^'"]+)['"]/);
+            if (mLedger) return `#${encodeURIComponent(mLedger[1])}`;
+
+            const mView = onclickStr.match(/setViewMode\(\s*['"]([^'"]+)['"]\s*\)/);
+            if (mView) {
+              const mode = mView[1];
+              if (mode === "map") return "#map/world";
+              if (mode === "graph") return "#graph";
+              if (mode === "bounties") return "#bounties";
+              if (mode === "damage") return "#damage";
+            }
+
+            const mMapNote = onclickStr.match(/openNoteOnMap\(\s*['"]([^'"]+)['"]\s*\)/);
+            if (mMapNote) return "#map/world";
+          }
+
+          el = el.parentElement;
+        }
+        return null;
+      }
+
+      function openHashInNewTab(hash) {
+        const baseUrl = window.location.href.split("#")[0];
+        window.open(baseUrl + hash, "_blank", "noopener");
+      }
+
+      // Prevent middle-click autoscroll icon when pressing middle button on a wiki clickable
+      document.addEventListener("mousedown", e => {
+        if (e.button !== 1) return;
+        const hash = resolveTargetHashForElement(e.target);
+        if (hash) e.preventDefault();
+      }, true);
+
+      // Open in new tab on middle-click release
+      document.addEventListener("auxclick", e => {
+        if (e.button !== 1) return;
+        const hash = resolveTargetHashForElement(e.target);
+        if (!hash) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof hideHoverPreviewPopup === "function") hideHoverPreviewPopup();
+        openHashInNewTab(hash);
+      }, true);
+
+      // Also support Ctrl+Click / Cmd+Click to open in a new tab
+      document.addEventListener("click", e => {
+        if (e.button !== 0 || (!e.ctrlKey && !e.metaKey)) return;
+        const hash = resolveTargetHashForElement(e.target);
+        if (!hash) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof hideHoverPreviewPopup === "function") hideHoverPreviewPopup();
+        openHashInNewTab(hash);
+      }, true);
     })();
 
     window.addEventListener("DOMContentLoaded", () => {
