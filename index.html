@@ -6222,9 +6222,9 @@
   </div>
 
   <script src="spells.js"></script>
-  <script src="wiki-data.js"></script>
+  <script src="wiki-data.js?v=47"></script>
   <script>
-    const STORAGE_KEY = "traum_player_wiki_v46";
+    const STORAGE_KEY = "traum_player_wiki_v47";
     const PREV_STORAGE_KEY = "traum_player_wiki_v1";
     const CUSTOM_IMAGES_KEY = "traum_custom_images_v1";
     const CUSTOM_MAP_PINS_KEY = "traum_custom_map_pins_v2";
@@ -8302,6 +8302,10 @@
     let dmgFilterChar = "ALL";
     let dmgIncludeSiege = false;
     let dmgIncludeBookmarkNuke = false;
+    function isBookmarkNukeEvent(ev) {
+      if (!ev) return false;
+      return Boolean(ev.is_bookmark_nuke || ev.id === "dmg-s26-22" || /ripped titans bookmark|bookmark event horizon/i.test(String(ev.method || "")));
+    }
 
     try {
       const savedDmg = localStorage.getItem(CUSTOM_DAMAGE_STORAGE_KEY);
@@ -8404,7 +8408,7 @@
       // Apply siege, bookmark nuke + session filter for standings
       const pool = allEvs.filter(ev => {
         if (!dmgIncludeSiege && ev.is_siege) return false;
-        if (!dmgIncludeBookmarkNuke && ev.is_bookmark_nuke) return false;
+        if (!dmgIncludeBookmarkNuke && isBookmarkNukeEvent(ev)) return false;
         if (dmgFilterSession !== "ALL" && ev.session_label !== dmgFilterSession) return false;
         return true;
       });
@@ -8493,7 +8497,7 @@
               ${ev.is_crit ? '<span class="dmg-badge-crit">CRIT</span>' : ''}
               ${ev.is_killing_blow ? '<span class="dmg-badge-kill">KILL</span>' : ''}
               ${ev.is_siege ? '<span class="dmg-badge-siege">SHIP SIEGE</span>' : ''}
-              ${ev.is_bookmark_nuke ? '<span class="dmg-badge-nuke">BOOKMARK NUKE</span>' : ''}
+              ${isBookmarkNukeEvent(ev) ? '<span class="dmg-badge-nuke">BOOKMARK NUKE</span>' : ''}
             </td>
             <td><strong>${escapeHtml(ev.method || 'Attack')}</strong><div style="font-size:0.74rem; color:var(--text-muted);">vs. ${escapeHtml(ev.target || 'Enemy')}</div></td>
             <td style="font-size:0.77rem; color:var(--text-muted); max-width:340px;">${ev.quote ? `"${escapeHtml(ev.quote)}"` : '—'}</td>
